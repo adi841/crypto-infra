@@ -1,0 +1,5 @@
+ipdb
+hjson
+boto3==1.33.6
+requests==2.31.0
+pulumi-aws==6.13.1
