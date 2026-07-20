@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git config *)",
+      "Bash(git -C /home/rocky/codebase/crypto-infra/supervisor-hub remote -v)",
+      "Bash(git -C /home/rocky/codebase/crypto-infra/shared_codes remote -v)",
+      "Bash(git -C /home/rocky/codebase/crypto-infra/shared_codes log '--format=%h %ci %s' c532fc2384b6f1527ec1ff67fddb8261c0fb7d43..9034dadc48f9d1c1baaed8407e541d79611c8454)",
+      "Bash(git -C /home/rocky/codebase/crypto-infra/shared_codes log --stat '--format=--- %h %s' c532fc2..9034dad)",
+      "Read(//home/rocky/codebase/signal_generation_crypto/utils/**)",
+      "Read(//home/rocky/codebase/signal_generation_crypto/config/**)"
+    ]
+  }
+}
