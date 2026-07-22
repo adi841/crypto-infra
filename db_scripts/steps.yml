@@ -1,0 +1,8 @@
+
+## Adding a new strategy steps:
+
+1. `dump_parentID_signalGEN_params.py` - dump parentID, signalGEN parameters into DB
+2. `dump_childID_info.py` - dump childID, info into DB. 
+3. `dump_childID_trading_params.py' using file child_id_params.hjson in `dump_files` directory
+4. `update_child_id_state.py` in shared_code/misc_scripts directory. (Not required if you are dumping it for the first time as it will be in `dump_childID_info` script)
+5. `dump_childID_wights.py` - dump childID, weights into DB

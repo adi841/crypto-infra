@@ -1,0 +1,4812 @@
+EXEC_PARAMS:
+  PHALGUNA_MANGAL:    
+    1: 
+      client_id: 2
+      id: 1
+      order_type: market_order
+      max_timeout: 60
+      max_mvnt: 0.001
+      type: init_exec
+    
+    2: 
+      client_id: 2
+      order_type: limit_order
+      id: 2
+      max_timeout: 300
+      max_mvnt: 0.001
+      type: pft_take_order
+    
+    3: 
+      client_id: 2
+      id: 3
+      order_type: stop_order
+      max_timeout: 300
+      max_mvnt: 0.0001
+      type: stop_order
+    
+    4: 
+      client_id: 2
+      id: 4
+      order_type: twap_order
+      max_timeout: 60
+      max_mvnt: 0.001
+      interval_sec: 30
+      type: init_exec
+    
+    5:
+      client_id: 2
+      id: 5
+      order_type: time_duration_ticks_away
+      max_timeout: 60
+      max_mvnt: 0.001
+      interval_sec: 30
+      duration: 60
+      limit_price_type: 6
+      limit_ticks_away: 5
+      type: init_exec
+    
+    6:
+      client_id: 2
+      id: 6
+      order_type: time_duration_bps_away
+      max_timeout: 60
+      max_mvnt: 0.001
+      interval_sec: 30
+      duration: 60
+      limit_price_type: 6
+      limit_bps_away: 0.0001
+      type: init_exec
+    
+    7:
+      client_id: 2
+      id: 7
+      order_type: limit_order_bps_away
+      max_timeout: 60
+      max_mvnt: 0.001
+      limit_bps_away: 0.0001 # 1 bps away from signal price. 
+      type: init_exec
+      hit_market: true # Used for quote reversal
+    
+    8:
+      client_id: 2
+      id: 8
+      order_type: limit_order_ticks_away
+      max_timeout: 60
+      max_mvnt: 0.001
+      limit_ticks_away: 0 # Used for quote reversal
+      type: init_exec
+      hit_market: true # Used for quote reversal
+    
+    9:
+      client_id: 2
+      id: 9
+      chunk_seconds: 20 # seconds
+      # max_mvnt: 0.001 # 10 bps
+      max_mvnt: 0.4 # 40 Percent
+      max_timeout: 60 # End of 1st quoting time.
+      aggression: 1 # possible values 0,1,2
+      max_timeout_order_update_interval: 5 # this is used when quoting aggressively after `max_timeout` seconds.
+      max_timeout_end_duration: 30 # After `max_timeout_end_duration` seconds, if order is not filled, then hit market.
+      order_type: custom_execution_1 # Used in single asset
+      type: init_exec
+
+    10:
+      client_id: 2
+      id: 10
+      init_update_interval : 5 # seconds. Update quotes of both the legs to maintain current ratio every 5 seconds. 
+      chunk_seconds: 20 # seconds
+      max_mvnt: 0.5 # 50 pct. Wont be used in live most likely so keeping a high value.
+      max_timeout: 60 # End of 1st/initial quoting time. After this, we go aggressive.
+      leg1_aggression: 1 # possible values 0,1,2
+      leg2_aggression: 1 # possible values 0,1,2
+      max_timeout_order_update_interval: 5 # this is used when quoting aggressively after `max_timeout` seconds. Chasing the market.
+      max_timeout_end_duration: 30 # After `max_timeout_end_duration` seconds, if order is not filled, then hit market.
+      order_type: pairs_init_exec_1 # Used in single asset
+      type: init_exec
+    
+    11:
+      client_id: 2
+      id: 11
+      init_update_interval : 5 # seconds. Update quotes of both the legs to maintain current ratio every 5 seconds. 
+      chunk_seconds: 20 # seconds
+      max_mvnt: 0.5 # 50 pct. Wont be used in live most likely so keeping a high value.
+      max_timeout: 60 # End of 1st/initial quoting time. After this, we go aggressive.
+      leg1_aggression: 1 # possible values 0,1,2
+      leg2_aggression: 1 # possible values 0,1,2
+      max_timeout_order_update_interval: 5 # this is used when quoting aggressively after `max_timeout` seconds. Chasing the market.
+      max_timeout_end_duration: 30 # After `max_timeout_end_duration` seconds, if order is not filled, then hit market.
+      order_type: pairs_pft_take_1 # Used in single asset
+      type: pft_take_order
+    
+    12:
+      client_id: 2
+      id: 12
+      init_update_interval : 5 # seconds. Update quotes of both the legs to maintain current ratio every 5 seconds. 
+      chunk_seconds: 20 # seconds
+      max_mvnt: 0.5 # 50 pct. Wont be used in live most likely so keeping a high value.
+      max_timeout: 60 # End of 1st/initial quoting time. After this, we go aggressive.
+      leg1_aggression: 1 # possible values 0,1,2
+      leg2_aggression: 1 # possible values 0,1,2
+      max_timeout_order_update_interval: 5 # this is used when quoting aggressively after `max_timeout` seconds. Chasing the market.
+      max_timeout_end_duration: 30 # After `max_timeout_end_duration` seconds, if order is not filled, then hit market.
+      order_type: pairs_stop_loss_1 # Used in single asset
+      type: stop_order
+
+    13:
+      client_id: 2
+      id: 13
+      order_type: limit_order_ticks_away
+      max_timeout: 15552000 # Used for second entry.
+      max_mvnt: 0.001
+      limit_ticks_away: 0 # Used for quote reversal
+      type: init_exec_2
+      hit_market: true # Used for quote reversal
+
+
+  MAGHA_SOM: # tread.fi (OKX) — SUFFIX-LESS order names: one entry per PAIR, no TF/side.
+             # order_name is an opaque equality-join key (nothing parses TF/side anywhere);
+             # per-cell identity lives in child_id_params.filters, and all six init_algo_*
+             # columns of a pair's cells point at that pair's single id here.
+             # 19 pairs = the pair_lead_lag universe (superset of pair_relative_value and
+             # pair_momentum), in magha_som_config.hjson coin_param order.
+             # directional_momentum singles: ids 20-30, one sa_init_exec_1 id per BARE
+             # ASSET (coin_param order); order_name must exist in the hjson's "sleg".
+             # No RestartOrder entries: only exec_type 6 reads them and all
+             # magha sleeve rows are exec_type 2.
+             # Every pairs_init_exec_1 order_name must exist in
+             # magha_som_execution_params.hjson["mleg"], every sa_init_exec_1 order_name
+             # in ["sleg"] (asserted by client_state/magha_som_db_state.py before loading).
+    1:
+      client_id: 1
+      id: 1
+      order_name: BTC_SOL
+      order_type: pairs_init_exec_1
+    2:
+      client_id: 1
+      id: 2
+      order_name: BTC_XRP
+      order_type: pairs_init_exec_1
+    3:
+      client_id: 1
+      id: 3
+      order_name: BTC_DOGE
+      order_type: pairs_init_exec_1
+    4:
+      client_id: 1
+      id: 4
+      order_name: BTC_ADA
+      order_type: pairs_init_exec_1
+    5:
+      client_id: 1
+      id: 5
+      order_name: BTC_AVAX
+      order_type: pairs_init_exec_1
+    6:
+      client_id: 1
+      id: 6
+      order_name: BTC_LINK
+      order_type: pairs_init_exec_1
+    7:
+      client_id: 1
+      id: 7
+      order_name: BTC_BNB
+      order_type: pairs_init_exec_1
+    8:
+      client_id: 1
+      id: 8
+      order_name: BTC_DOT
+      order_type: pairs_init_exec_1
+    9:
+      client_id: 1
+      id: 9
+      order_name: BTC_UNI
+      order_type: pairs_init_exec_1
+    10:
+      client_id: 1
+      id: 10
+      order_name: ETH_SOL
+      order_type: pairs_init_exec_1
+    11:
+      client_id: 1
+      id: 11
+      order_name: ETH_XRP
+      order_type: pairs_init_exec_1
+    12:
+      client_id: 1
+      id: 12
+      order_name: ETH_DOGE
+      order_type: pairs_init_exec_1
+    13:
+      client_id: 1
+      id: 13
+      order_name: ETH_ADA
+      order_type: pairs_init_exec_1
+    14:
+      client_id: 1
+      id: 14
+      order_name: ETH_AVAX
+      order_type: pairs_init_exec_1
+    15:
+      client_id: 1
+      id: 15
+      order_name: ETH_LINK
+      order_type: pairs_init_exec_1
+    16:
+      client_id: 1
+      id: 16
+      order_name: ETH_BNB
+      order_type: pairs_init_exec_1
+    17:
+      client_id: 1
+      id: 17
+      order_name: ETH_DOT
+      order_type: pairs_init_exec_1
+    18:
+      client_id: 1
+      id: 18
+      order_name: ETH_UNI
+      order_type: pairs_init_exec_1
+    19:
+      client_id: 1
+      id: 19
+      order_name: BTC_ETH
+      order_type: pairs_init_exec_1
+    20:
+      client_id: 1
+      id: 20
+      order_name: BTC
+      order_type: sa_init_exec_1
+    21:
+      client_id: 1
+      id: 21
+      order_name: ETH
+      order_type: sa_init_exec_1
+    22:
+      client_id: 1
+      id: 22
+      order_name: AVAX
+      order_type: sa_init_exec_1
+    23:
+      client_id: 1
+      id: 23
+      order_name: BNB
+      order_type: sa_init_exec_1
+    24:
+      client_id: 1
+      id: 24
+      order_name: UNI
+      order_type: sa_init_exec_1
+    25:
+      client_id: 1
+      id: 25
+      order_name: DOT
+      order_type: sa_init_exec_1
+    26:
+      client_id: 1
+      id: 26
+      order_name: SOL
+      order_type: sa_init_exec_1
+    27:
+      client_id: 1
+      id: 27
+      order_name: LINK
+      order_type: sa_init_exec_1
+    28:
+      client_id: 1
+      id: 28
+      order_name: XRP
+      order_type: sa_init_exec_1
+    29:
+      client_id: 1
+      id: 29
+      order_name: ADA
+      order_type: sa_init_exec_1
+    30:
+      client_id: 1
+      id: 30
+      order_name: DOGE
+      order_type: sa_init_exec_1
+
+
+  VAISAKHA_SOM: # LH TREADFI (OKX)
+    1:
+      client_id: 4
+      id: 1
+      order_name: BTC_ETH_5T_LONG
+      order_type: pairs_init_exec_1
+    2:
+      client_id: 4
+      id: 2
+      order_name: BTC_ETH_5T_SHORT
+      order_type: pairs_init_exec_1
+    3:
+      client_id: 4
+      id: 3
+      order_name: BTC_ETH_15T_LONG
+      order_type: pairs_init_exec_1
+    4:
+      client_id: 4
+      id: 4
+      order_name: BTC_ETH_15T_SHORT
+      order_type: pairs_init_exec_1
+    5:
+      client_id: 4
+      id: 5
+      order_name: BTC_ETH_30T_LONG
+      order_type: pairs_init_exec_1
+    6:
+      client_id: 4
+      id: 6
+      order_name: BTC_ETH_30T_SHORT
+      order_type: pairs_init_exec_1
+    7:
+      client_id: 4
+      id: 7
+      order_name: BTC_ETH_60T_LONG
+      order_type: pairs_init_exec_1
+    8:
+      client_id: 4
+      id: 8
+      order_name: BTC_ETH_60T_SHORT
+      order_type: pairs_init_exec_1
+    9:
+      client_id: 4
+      id: 9
+      order_name: BTC_ETH_120T_LONG
+      order_type: pairs_init_exec_1
+    10:
+      client_id: 4
+      id: 10
+      order_name: BTC_ETH_120T_SHORT
+      order_type: pairs_init_exec_1
+    11:
+      client_id: 4
+      id: 11
+      order_name: BTC_ETH_240T_LONG
+      order_type: pairs_init_exec_1
+    12:
+      client_id: 4
+      id: 12
+      order_name: BTC_ETH_240T_SHORT
+      order_type: pairs_init_exec_1
+    13:
+      client_id: 4
+      id: 13
+      order_name: BTC_ETH_480T_LONG
+      order_type: pairs_init_exec_1
+    14:
+      client_id: 4
+      id: 14
+      order_name: BTC_ETH_480T_SHORT
+      order_type: pairs_init_exec_1
+    15:
+      client_id: 4
+      id: 15
+      order_name: BTC_ETH_720T_LONG
+      order_type: pairs_init_exec_1
+    16:
+      client_id: 4
+      id: 16
+      order_name: BTC_ETH_720T_SHORT
+      order_type: pairs_init_exec_1
+    17:
+      client_id: 4
+      id: 17
+      order_name: BTC_ETH_1440T_LONG
+      order_type: pairs_init_exec_1
+    18:
+      client_id: 4
+      id: 18
+      order_name: BTC_ETH_1440T_SHORT
+      order_type: pairs_init_exec_1
+    19:
+      client_id: 4
+      id: 19
+      order_name: BTC_BNB_5T_LONG
+      order_type: pairs_init_exec_1
+    20:
+      client_id: 4
+      id: 20
+      order_name: BTC_BNB_5T_SHORT
+      order_type: pairs_init_exec_1
+    21:
+      client_id: 4
+      id: 21
+      order_name: BTC_BNB_15T_LONG
+      order_type: pairs_init_exec_1
+    22:
+      client_id: 4
+      id: 22
+      order_name: BTC_BNB_15T_SHORT
+      order_type: pairs_init_exec_1
+    23:
+      client_id: 4
+      id: 23
+      order_name: BTC_BNB_30T_LONG
+      order_type: pairs_init_exec_1
+    24:
+      client_id: 4
+      id: 24
+      order_name: BTC_BNB_30T_SHORT
+      order_type: pairs_init_exec_1
+    25:
+      client_id: 4
+      id: 25
+      order_name: BTC_BNB_60T_LONG
+      order_type: pairs_init_exec_1
+    26:
+      client_id: 4
+      id: 26
+      order_name: BTC_BNB_60T_SHORT
+      order_type: pairs_init_exec_1
+    27:
+      client_id: 4
+      id: 27
+      order_name: BTC_BNB_120T_LONG
+      order_type: pairs_init_exec_1
+    28:
+      client_id: 4
+      id: 28
+      order_name: BTC_BNB_120T_SHORT
+      order_type: pairs_init_exec_1
+    29:
+      client_id: 4
+      id: 29
+      order_name: BTC_BNB_240T_LONG
+      order_type: pairs_init_exec_1
+    30:
+      client_id: 4
+      id: 30
+      order_name: BTC_BNB_240T_SHORT
+      order_type: pairs_init_exec_1
+    31:
+      client_id: 4
+      id: 31
+      order_name: BTC_BNB_480T_LONG
+      order_type: pairs_init_exec_1
+    32:
+      client_id: 4
+      id: 32
+      order_name: BTC_BNB_480T_SHORT
+      order_type: pairs_init_exec_1
+    33:
+      client_id: 4
+      id: 33
+      order_name: BTC_BNB_720T_LONG
+      order_type: pairs_init_exec_1
+    34:
+      client_id: 4
+      id: 34
+      order_name: BTC_BNB_720T_SHORT
+      order_type: pairs_init_exec_1
+    35:
+      client_id: 4
+      id: 35
+      order_name: BTC_BNB_1440T_LONG
+      order_type: pairs_init_exec_1
+    36:
+      client_id: 4
+      id: 36
+      order_name: BTC_BNB_1440T_SHORT
+      order_type: pairs_init_exec_1
+    37:
+      client_id: 4
+      id: 37
+      order_name: BTC_AAVE_5T_LONG
+      order_type: pairs_init_exec_1
+    38:
+      client_id: 4
+      id: 38
+      order_name: BTC_AAVE_5T_SHORT
+      order_type: pairs_init_exec_1
+    39:
+      client_id: 4
+      id: 39
+      order_name: BTC_AAVE_15T_LONG
+      order_type: pairs_init_exec_1
+    40:
+      client_id: 4
+      id: 40
+      order_name: BTC_AAVE_15T_SHORT
+      order_type: pairs_init_exec_1
+    41:
+      client_id: 4
+      id: 41
+      order_name: BTC_AAVE_30T_LONG
+      order_type: pairs_init_exec_1
+    42:
+      client_id: 4
+      id: 42
+      order_name: BTC_AAVE_30T_SHORT
+      order_type: pairs_init_exec_1
+    43:
+      client_id: 4
+      id: 43
+      order_name: BTC_AAVE_60T_LONG
+      order_type: pairs_init_exec_1
+    44:
+      client_id: 4
+      id: 44
+      order_name: BTC_AAVE_60T_SHORT
+      order_type: pairs_init_exec_1
+    45:
+      client_id: 4
+      id: 45
+      order_name: BTC_AAVE_120T_LONG
+      order_type: pairs_init_exec_1
+    46:
+      client_id: 4
+      id: 46
+      order_name: BTC_AAVE_120T_SHORT
+      order_type: pairs_init_exec_1
+    47:
+      client_id: 4
+      id: 47
+      order_name: BTC_AAVE_240T_LONG
+      order_type: pairs_init_exec_1
+    48:
+      client_id: 4
+      id: 48
+      order_name: BTC_AAVE_240T_SHORT
+      order_type: pairs_init_exec_1
+    49:
+      client_id: 4
+      id: 49
+      order_name: BTC_AAVE_480T_LONG
+      order_type: pairs_init_exec_1
+    50:
+      client_id: 4
+      id: 50
+      order_name: BTC_AAVE_480T_SHORT
+      order_type: pairs_init_exec_1
+    51:
+      client_id: 4
+      id: 51
+      order_name: BTC_AAVE_720T_LONG
+      order_type: pairs_init_exec_1
+    52:
+      client_id: 4
+      id: 52
+      order_name: BTC_AAVE_720T_SHORT
+      order_type: pairs_init_exec_1
+    53:
+      client_id: 4
+      id: 53
+      order_name: BTC_AAVE_1440T_LONG
+      order_type: pairs_init_exec_1
+    54:
+      client_id: 4
+      id: 54
+      order_name: BTC_AAVE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    55:
+      client_id: 4
+      id: 55
+      order_name: BTC_SOL_5T_LONG
+      order_type: pairs_init_exec_1
+    56:
+      client_id: 4
+      id: 56
+      order_name: BTC_SOL_5T_SHORT
+      order_type: pairs_init_exec_1
+    57:
+      client_id: 4
+      id: 57
+      order_name: BTC_SOL_15T_LONG
+      order_type: pairs_init_exec_1
+    58:
+      client_id: 4
+      id: 58
+      order_name: BTC_SOL_15T_SHORT
+      order_type: pairs_init_exec_1
+    59:
+      client_id: 4
+      id: 59
+      order_name: BTC_SOL_30T_LONG
+      order_type: pairs_init_exec_1
+    60:
+      client_id: 4
+      id: 60
+      order_name: BTC_SOL_30T_SHORT
+      order_type: pairs_init_exec_1
+    61:
+      client_id: 4
+      id: 61
+      order_name: BTC_SOL_60T_LONG
+      order_type: pairs_init_exec_1
+    62:
+      client_id: 4
+      id: 62
+      order_name: BTC_SOL_60T_SHORT
+      order_type: pairs_init_exec_1
+    63:
+      client_id: 4
+      id: 63
+      order_name: BTC_SOL_120T_LONG
+      order_type: pairs_init_exec_1
+    64:
+      client_id: 4
+      id: 64
+      order_name: BTC_SOL_120T_SHORT
+      order_type: pairs_init_exec_1
+    65:
+      client_id: 4
+      id: 65
+      order_name: BTC_SOL_240T_LONG
+      order_type: pairs_init_exec_1
+    66:
+      client_id: 4
+      id: 66
+      order_name: BTC_SOL_240T_SHORT
+      order_type: pairs_init_exec_1
+    67:
+      client_id: 4
+      id: 67
+      order_name: BTC_SOL_480T_LONG
+      order_type: pairs_init_exec_1
+    68:
+      client_id: 4
+      id: 68
+      order_name: BTC_SOL_480T_SHORT
+      order_type: pairs_init_exec_1
+    69:
+      client_id: 4
+      id: 69
+      order_name: BTC_SOL_720T_LONG
+      order_type: pairs_init_exec_1
+    70:
+      client_id: 4
+      id: 70
+      order_name: BTC_SOL_720T_SHORT
+      order_type: pairs_init_exec_1
+    71:
+      client_id: 4
+      id: 71
+      order_name: BTC_SOL_1440T_LONG
+      order_type: pairs_init_exec_1
+    72:
+      client_id: 4
+      id: 72
+      order_name: BTC_SOL_1440T_SHORT
+      order_type: pairs_init_exec_1
+    73:
+      client_id: 4
+      id: 73
+      order_name: BTC_AVAX_5T_LONG
+      order_type: pairs_init_exec_1
+    74:
+      client_id: 4
+      id: 74
+      order_name: BTC_AVAX_5T_SHORT
+      order_type: pairs_init_exec_1
+    75:
+      client_id: 4
+      id: 75
+      order_name: BTC_AVAX_15T_LONG
+      order_type: pairs_init_exec_1
+    76:
+      client_id: 4
+      id: 76
+      order_name: BTC_AVAX_15T_SHORT
+      order_type: pairs_init_exec_1
+    77:
+      client_id: 4
+      id: 77
+      order_name: BTC_AVAX_30T_LONG
+      order_type: pairs_init_exec_1
+    78:
+      client_id: 4
+      id: 78
+      order_name: BTC_AVAX_30T_SHORT
+      order_type: pairs_init_exec_1
+    79:
+      client_id: 4
+      id: 79
+      order_name: BTC_AVAX_60T_LONG
+      order_type: pairs_init_exec_1
+    80:
+      client_id: 4
+      id: 80
+      order_name: BTC_AVAX_60T_SHORT
+      order_type: pairs_init_exec_1
+    81:
+      client_id: 4
+      id: 81
+      order_name: BTC_AVAX_120T_LONG
+      order_type: pairs_init_exec_1
+    82:
+      client_id: 4
+      id: 82
+      order_name: BTC_AVAX_120T_SHORT
+      order_type: pairs_init_exec_1
+    83:
+      client_id: 4
+      id: 83
+      order_name: BTC_AVAX_240T_LONG
+      order_type: pairs_init_exec_1
+    84:
+      client_id: 4
+      id: 84
+      order_name: BTC_AVAX_240T_SHORT
+      order_type: pairs_init_exec_1
+    85:
+      client_id: 4
+      id: 85
+      order_name: BTC_AVAX_480T_LONG
+      order_type: pairs_init_exec_1
+    86:
+      client_id: 4
+      id: 86
+      order_name: BTC_AVAX_480T_SHORT
+      order_type: pairs_init_exec_1
+    87:
+      client_id: 4
+      id: 87
+      order_name: BTC_AVAX_720T_LONG
+      order_type: pairs_init_exec_1
+    88:
+      client_id: 4
+      id: 88
+      order_name: BTC_AVAX_720T_SHORT
+      order_type: pairs_init_exec_1
+    89:
+      client_id: 4
+      id: 89
+      order_name: BTC_AVAX_1440T_LONG
+      order_type: pairs_init_exec_1
+    90:
+      client_id: 4
+      id: 90
+      order_name: BTC_AVAX_1440T_SHORT
+      order_type: pairs_init_exec_1
+    91:
+      client_id: 4
+      id: 91
+      order_name: BTC_LINK_5T_LONG
+      order_type: pairs_init_exec_1
+    92:
+      client_id: 4
+      id: 92
+      order_name: BTC_LINK_5T_SHORT
+      order_type: pairs_init_exec_1
+    93:
+      client_id: 4
+      id: 93
+      order_name: BTC_LINK_15T_LONG
+      order_type: pairs_init_exec_1
+    94:
+      client_id: 4
+      id: 94
+      order_name: BTC_LINK_15T_SHORT
+      order_type: pairs_init_exec_1
+    95:
+      client_id: 4
+      id: 95
+      order_name: BTC_LINK_30T_LONG
+      order_type: pairs_init_exec_1
+    96:
+      client_id: 4
+      id: 96
+      order_name: BTC_LINK_30T_SHORT
+      order_type: pairs_init_exec_1
+    97:
+      client_id: 4
+      id: 97
+      order_name: BTC_LINK_60T_LONG
+      order_type: pairs_init_exec_1
+    98:
+      client_id: 4
+      id: 98
+      order_name: BTC_LINK_60T_SHORT
+      order_type: pairs_init_exec_1
+    99:
+      client_id: 4
+      id: 99
+      order_name: BTC_LINK_120T_LONG
+      order_type: pairs_init_exec_1
+    100:
+      client_id: 4
+      id: 100
+      order_name: BTC_LINK_120T_SHORT
+      order_type: pairs_init_exec_1
+    101:
+      client_id: 4
+      id: 101
+      order_name: BTC_LINK_240T_LONG
+      order_type: pairs_init_exec_1
+    102:
+      client_id: 4
+      id: 102
+      order_name: BTC_LINK_240T_SHORT
+      order_type: pairs_init_exec_1
+    103:
+      client_id: 4
+      id: 103
+      order_name: BTC_LINK_480T_LONG
+      order_type: pairs_init_exec_1
+    104:
+      client_id: 4
+      id: 104
+      order_name: BTC_LINK_480T_SHORT
+      order_type: pairs_init_exec_1
+    105:
+      client_id: 4
+      id: 105
+      order_name: BTC_LINK_720T_LONG
+      order_type: pairs_init_exec_1
+    106:
+      client_id: 4
+      id: 106
+      order_name: BTC_LINK_720T_SHORT
+      order_type: pairs_init_exec_1
+    107:
+      client_id: 4
+      id: 107
+      order_name: BTC_LINK_1440T_LONG
+      order_type: pairs_init_exec_1
+    108:
+      client_id: 4
+      id: 108
+      order_name: BTC_LINK_1440T_SHORT
+      order_type: pairs_init_exec_1
+    109:
+      client_id: 4
+      id: 109
+      order_name: BTC_XRP_5T_LONG
+      order_type: pairs_init_exec_1
+    110:
+      client_id: 4
+      id: 110
+      order_name: BTC_XRP_5T_SHORT
+      order_type: pairs_init_exec_1
+    111:
+      client_id: 4
+      id: 111
+      order_name: BTC_XRP_15T_LONG
+      order_type: pairs_init_exec_1
+    112:
+      client_id: 4
+      id: 112
+      order_name: BTC_XRP_15T_SHORT
+      order_type: pairs_init_exec_1
+    113:
+      client_id: 4
+      id: 113
+      order_name: BTC_XRP_30T_LONG
+      order_type: pairs_init_exec_1
+    114:
+      client_id: 4
+      id: 114
+      order_name: BTC_XRP_30T_SHORT
+      order_type: pairs_init_exec_1
+    115:
+      client_id: 4
+      id: 115
+      order_name: BTC_XRP_60T_LONG
+      order_type: pairs_init_exec_1
+    116:
+      client_id: 4
+      id: 116
+      order_name: BTC_XRP_60T_SHORT
+      order_type: pairs_init_exec_1
+    117:
+      client_id: 4
+      id: 117
+      order_name: BTC_XRP_120T_LONG
+      order_type: pairs_init_exec_1
+    118:
+      client_id: 4
+      id: 118
+      order_name: BTC_XRP_120T_SHORT
+      order_type: pairs_init_exec_1
+    119:
+      client_id: 4
+      id: 119
+      order_name: BTC_XRP_240T_LONG
+      order_type: pairs_init_exec_1
+    120:
+      client_id: 4
+      id: 120
+      order_name: BTC_XRP_240T_SHORT
+      order_type: pairs_init_exec_1
+    121:
+      client_id: 4
+      id: 121
+      order_name: BTC_XRP_480T_LONG
+      order_type: pairs_init_exec_1
+    122:
+      client_id: 4
+      id: 122
+      order_name: BTC_XRP_480T_SHORT
+      order_type: pairs_init_exec_1
+    123:
+      client_id: 4
+      id: 123
+      order_name: BTC_XRP_720T_LONG
+      order_type: pairs_init_exec_1
+    124:
+      client_id: 4
+      id: 124
+      order_name: BTC_XRP_720T_SHORT
+      order_type: pairs_init_exec_1
+    125:
+      client_id: 4
+      id: 125
+      order_name: BTC_XRP_1440T_LONG
+      order_type: pairs_init_exec_1
+    126:
+      client_id: 4
+      id: 126
+      order_name: BTC_XRP_1440T_SHORT
+      order_type: pairs_init_exec_1
+    127:
+      client_id: 4
+      id: 127
+      order_name: BTC_ADA_5T_LONG
+      order_type: pairs_init_exec_1
+    128:
+      client_id: 4
+      id: 128
+      order_name: BTC_ADA_5T_SHORT
+      order_type: pairs_init_exec_1
+    129:
+      client_id: 4
+      id: 129
+      order_name: BTC_ADA_15T_LONG
+      order_type: pairs_init_exec_1
+    130:
+      client_id: 4
+      id: 130
+      order_name: BTC_ADA_15T_SHORT
+      order_type: pairs_init_exec_1
+    131:
+      client_id: 4
+      id: 131
+      order_name: BTC_ADA_30T_LONG
+      order_type: pairs_init_exec_1
+    132:
+      client_id: 4
+      id: 132
+      order_name: BTC_ADA_30T_SHORT
+      order_type: pairs_init_exec_1
+    133:
+      client_id: 4
+      id: 133
+      order_name: BTC_ADA_60T_LONG
+      order_type: pairs_init_exec_1
+    134:
+      client_id: 4
+      id: 134
+      order_name: BTC_ADA_60T_SHORT
+      order_type: pairs_init_exec_1
+    135:
+      client_id: 4
+      id: 135
+      order_name: BTC_ADA_120T_LONG
+      order_type: pairs_init_exec_1
+    136:
+      client_id: 4
+      id: 136
+      order_name: BTC_ADA_120T_SHORT
+      order_type: pairs_init_exec_1
+    137:
+      client_id: 4
+      id: 137
+      order_name: BTC_ADA_240T_LONG
+      order_type: pairs_init_exec_1
+    138:
+      client_id: 4
+      id: 138
+      order_name: BTC_ADA_240T_SHORT
+      order_type: pairs_init_exec_1
+    139:
+      client_id: 4
+      id: 139
+      order_name: BTC_ADA_480T_LONG
+      order_type: pairs_init_exec_1
+    140:
+      client_id: 4
+      id: 140
+      order_name: BTC_ADA_480T_SHORT
+      order_type: pairs_init_exec_1
+    141:
+      client_id: 4
+      id: 141
+      order_name: BTC_ADA_720T_LONG
+      order_type: pairs_init_exec_1
+    142:
+      client_id: 4
+      id: 142
+      order_name: BTC_ADA_720T_SHORT
+      order_type: pairs_init_exec_1
+    143:
+      client_id: 4
+      id: 143
+      order_name: BTC_ADA_1440T_LONG
+      order_type: pairs_init_exec_1
+    144:
+      client_id: 4
+      id: 144
+      order_name: BTC_ADA_1440T_SHORT
+      order_type: pairs_init_exec_1
+    145:
+      client_id: 4
+      id: 145
+      order_name: BTC_DOGE_5T_LONG
+      order_type: pairs_init_exec_1
+    146:
+      client_id: 4
+      id: 146
+      order_name: BTC_DOGE_5T_SHORT
+      order_type: pairs_init_exec_1
+    147:
+      client_id: 4
+      id: 147
+      order_name: BTC_DOGE_15T_LONG
+      order_type: pairs_init_exec_1
+    148:
+      client_id: 4
+      id: 148
+      order_name: BTC_DOGE_15T_SHORT
+      order_type: pairs_init_exec_1
+    149:
+      client_id: 4
+      id: 149
+      order_name: BTC_DOGE_30T_LONG
+      order_type: pairs_init_exec_1
+    150:
+      client_id: 4
+      id: 150
+      order_name: BTC_DOGE_30T_SHORT
+      order_type: pairs_init_exec_1
+    151:
+      client_id: 4
+      id: 151
+      order_name: BTC_DOGE_60T_LONG
+      order_type: pairs_init_exec_1
+    152:
+      client_id: 4
+      id: 152
+      order_name: BTC_DOGE_60T_SHORT
+      order_type: pairs_init_exec_1
+    153:
+      client_id: 4
+      id: 153
+      order_name: BTC_DOGE_120T_LONG
+      order_type: pairs_init_exec_1
+    154:
+      client_id: 4
+      id: 154
+      order_name: BTC_DOGE_120T_SHORT
+      order_type: pairs_init_exec_1
+    155:
+      client_id: 4
+      id: 155
+      order_name: BTC_DOGE_240T_LONG
+      order_type: pairs_init_exec_1
+    156:
+      client_id: 4
+      id: 156
+      order_name: BTC_DOGE_240T_SHORT
+      order_type: pairs_init_exec_1
+    157:
+      client_id: 4
+      id: 157
+      order_name: BTC_DOGE_480T_LONG
+      order_type: pairs_init_exec_1
+    158:
+      client_id: 4
+      id: 158
+      order_name: BTC_DOGE_480T_SHORT
+      order_type: pairs_init_exec_1
+    159:
+      client_id: 4
+      id: 159
+      order_name: BTC_DOGE_720T_LONG
+      order_type: pairs_init_exec_1
+    160:
+      client_id: 4
+      id: 160
+      order_name: BTC_DOGE_720T_SHORT
+      order_type: pairs_init_exec_1
+    161:
+      client_id: 4
+      id: 161
+      order_name: BTC_DOGE_1440T_LONG
+      order_type: pairs_init_exec_1
+    162:
+      client_id: 4
+      id: 162
+      order_name: BTC_DOGE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    163:
+      client_id: 4
+      id: 163
+      order_name: ETH_BNB_5T_LONG
+      order_type: pairs_init_exec_1
+    164:
+      client_id: 4
+      id: 164
+      order_name: ETH_BNB_5T_SHORT
+      order_type: pairs_init_exec_1
+    165:
+      client_id: 4
+      id: 165
+      order_name: ETH_BNB_15T_LONG
+      order_type: pairs_init_exec_1
+    166:
+      client_id: 4
+      id: 166
+      order_name: ETH_BNB_15T_SHORT
+      order_type: pairs_init_exec_1
+    167:
+      client_id: 4
+      id: 167
+      order_name: ETH_BNB_30T_LONG
+      order_type: pairs_init_exec_1
+    168:
+      client_id: 4
+      id: 168
+      order_name: ETH_BNB_30T_SHORT
+      order_type: pairs_init_exec_1
+    169:
+      client_id: 4
+      id: 169
+      order_name: ETH_BNB_60T_LONG
+      order_type: pairs_init_exec_1
+    170:
+      client_id: 4
+      id: 170
+      order_name: ETH_BNB_60T_SHORT
+      order_type: pairs_init_exec_1
+    171:
+      client_id: 4
+      id: 171
+      order_name: ETH_BNB_120T_LONG
+      order_type: pairs_init_exec_1
+    172:
+      client_id: 4
+      id: 172
+      order_name: ETH_BNB_120T_SHORT
+      order_type: pairs_init_exec_1
+    173:
+      client_id: 4
+      id: 173
+      order_name: ETH_BNB_240T_LONG
+      order_type: pairs_init_exec_1
+    174:
+      client_id: 4
+      id: 174
+      order_name: ETH_BNB_240T_SHORT
+      order_type: pairs_init_exec_1
+    175:
+      client_id: 4
+      id: 175
+      order_name: ETH_BNB_480T_LONG
+      order_type: pairs_init_exec_1
+    176:
+      client_id: 4
+      id: 176
+      order_name: ETH_BNB_480T_SHORT
+      order_type: pairs_init_exec_1
+    177:
+      client_id: 4
+      id: 177
+      order_name: ETH_BNB_720T_LONG
+      order_type: pairs_init_exec_1
+    178:
+      client_id: 4
+      id: 178
+      order_name: ETH_BNB_720T_SHORT
+      order_type: pairs_init_exec_1
+    179:
+      client_id: 4
+      id: 179
+      order_name: ETH_BNB_1440T_LONG
+      order_type: pairs_init_exec_1
+    180:
+      client_id: 4
+      id: 180
+      order_name: ETH_BNB_1440T_SHORT
+      order_type: pairs_init_exec_1
+    181:
+      client_id: 4
+      id: 181
+      order_name: ETH_AAVE_5T_LONG
+      order_type: pairs_init_exec_1
+    182:
+      client_id: 4
+      id: 182
+      order_name: ETH_AAVE_5T_SHORT
+      order_type: pairs_init_exec_1
+    183:
+      client_id: 4
+      id: 183
+      order_name: ETH_AAVE_15T_LONG
+      order_type: pairs_init_exec_1
+    184:
+      client_id: 4
+      id: 184
+      order_name: ETH_AAVE_15T_SHORT
+      order_type: pairs_init_exec_1
+    185:
+      client_id: 4
+      id: 185
+      order_name: ETH_AAVE_30T_LONG
+      order_type: pairs_init_exec_1
+    186:
+      client_id: 4
+      id: 186
+      order_name: ETH_AAVE_30T_SHORT
+      order_type: pairs_init_exec_1
+    187:
+      client_id: 4
+      id: 187
+      order_name: ETH_AAVE_60T_LONG
+      order_type: pairs_init_exec_1
+    188:
+      client_id: 4
+      id: 188
+      order_name: ETH_AAVE_60T_SHORT
+      order_type: pairs_init_exec_1
+    189:
+      client_id: 4
+      id: 189
+      order_name: ETH_AAVE_120T_LONG
+      order_type: pairs_init_exec_1
+    190:
+      client_id: 4
+      id: 190
+      order_name: ETH_AAVE_120T_SHORT
+      order_type: pairs_init_exec_1
+    191:
+      client_id: 4
+      id: 191
+      order_name: ETH_AAVE_240T_LONG
+      order_type: pairs_init_exec_1
+    192:
+      client_id: 4
+      id: 192
+      order_name: ETH_AAVE_240T_SHORT
+      order_type: pairs_init_exec_1
+    193:
+      client_id: 4
+      id: 193
+      order_name: ETH_AAVE_480T_LONG
+      order_type: pairs_init_exec_1
+    194:
+      client_id: 4
+      id: 194
+      order_name: ETH_AAVE_480T_SHORT
+      order_type: pairs_init_exec_1
+    195:
+      client_id: 4
+      id: 195
+      order_name: ETH_AAVE_720T_LONG
+      order_type: pairs_init_exec_1
+    196:
+      client_id: 4
+      id: 196
+      order_name: ETH_AAVE_720T_SHORT
+      order_type: pairs_init_exec_1
+    197:
+      client_id: 4
+      id: 197
+      order_name: ETH_AAVE_1440T_LONG
+      order_type: pairs_init_exec_1
+    198:
+      client_id: 4
+      id: 198
+      order_name: ETH_AAVE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    199:
+      client_id: 4
+      id: 199
+      order_name: ETH_SOL_5T_LONG
+      order_type: pairs_init_exec_1
+    200:
+      client_id: 4
+      id: 200
+      order_name: ETH_SOL_5T_SHORT
+      order_type: pairs_init_exec_1
+    201:
+      client_id: 4
+      id: 201
+      order_name: ETH_SOL_15T_LONG
+      order_type: pairs_init_exec_1
+    202:
+      client_id: 4
+      id: 202
+      order_name: ETH_SOL_15T_SHORT
+      order_type: pairs_init_exec_1
+    203:
+      client_id: 4
+      id: 203
+      order_name: ETH_SOL_30T_LONG
+      order_type: pairs_init_exec_1
+    204:
+      client_id: 4
+      id: 204
+      order_name: ETH_SOL_30T_SHORT
+      order_type: pairs_init_exec_1
+    205:
+      client_id: 4
+      id: 205
+      order_name: ETH_SOL_60T_LONG
+      order_type: pairs_init_exec_1
+    206:
+      client_id: 4
+      id: 206
+      order_name: ETH_SOL_60T_SHORT
+      order_type: pairs_init_exec_1
+    207:
+      client_id: 4
+      id: 207
+      order_name: ETH_SOL_120T_LONG
+      order_type: pairs_init_exec_1
+    208:
+      client_id: 4
+      id: 208
+      order_name: ETH_SOL_120T_SHORT
+      order_type: pairs_init_exec_1
+    209:
+      client_id: 4
+      id: 209
+      order_name: ETH_SOL_240T_LONG
+      order_type: pairs_init_exec_1
+    210:
+      client_id: 4
+      id: 210
+      order_name: ETH_SOL_240T_SHORT
+      order_type: pairs_init_exec_1
+    211:
+      client_id: 4
+      id: 211
+      order_name: ETH_SOL_480T_LONG
+      order_type: pairs_init_exec_1
+    212:
+      client_id: 4
+      id: 212
+      order_name: ETH_SOL_480T_SHORT
+      order_type: pairs_init_exec_1
+    213:
+      client_id: 4
+      id: 213
+      order_name: ETH_SOL_720T_LONG
+      order_type: pairs_init_exec_1
+    214:
+      client_id: 4
+      id: 214
+      order_name: ETH_SOL_720T_SHORT
+      order_type: pairs_init_exec_1
+    215:
+      client_id: 4
+      id: 215
+      order_name: ETH_SOL_1440T_LONG
+      order_type: pairs_init_exec_1
+    216:
+      client_id: 4
+      id: 216
+      order_name: ETH_SOL_1440T_SHORT
+      order_type: pairs_init_exec_1
+    217:
+      client_id: 4
+      id: 217
+      order_name: ETH_AVAX_5T_LONG
+      order_type: pairs_init_exec_1
+    218:
+      client_id: 4
+      id: 218
+      order_name: ETH_AVAX_5T_SHORT
+      order_type: pairs_init_exec_1
+    219:
+      client_id: 4
+      id: 219
+      order_name: ETH_AVAX_15T_LONG
+      order_type: pairs_init_exec_1
+    220:
+      client_id: 4
+      id: 220
+      order_name: ETH_AVAX_15T_SHORT
+      order_type: pairs_init_exec_1
+    221:
+      client_id: 4
+      id: 221
+      order_name: ETH_AVAX_30T_LONG
+      order_type: pairs_init_exec_1
+    222:
+      client_id: 4
+      id: 222
+      order_name: ETH_AVAX_30T_SHORT
+      order_type: pairs_init_exec_1
+    223:
+      client_id: 4
+      id: 223
+      order_name: ETH_AVAX_60T_LONG
+      order_type: pairs_init_exec_1
+    224:
+      client_id: 4
+      id: 224
+      order_name: ETH_AVAX_60T_SHORT
+      order_type: pairs_init_exec_1
+    225:
+      client_id: 4
+      id: 225
+      order_name: ETH_AVAX_120T_LONG
+      order_type: pairs_init_exec_1
+    226:
+      client_id: 4
+      id: 226
+      order_name: ETH_AVAX_120T_SHORT
+      order_type: pairs_init_exec_1
+    227:
+      client_id: 4
+      id: 227
+      order_name: ETH_AVAX_240T_LONG
+      order_type: pairs_init_exec_1
+    228:
+      client_id: 4
+      id: 228
+      order_name: ETH_AVAX_240T_SHORT
+      order_type: pairs_init_exec_1
+    229:
+      client_id: 4
+      id: 229
+      order_name: ETH_AVAX_480T_LONG
+      order_type: pairs_init_exec_1
+    230:
+      client_id: 4
+      id: 230
+      order_name: ETH_AVAX_480T_SHORT
+      order_type: pairs_init_exec_1
+    231:
+      client_id: 4
+      id: 231
+      order_name: ETH_AVAX_720T_LONG
+      order_type: pairs_init_exec_1
+    232:
+      client_id: 4
+      id: 232
+      order_name: ETH_AVAX_720T_SHORT
+      order_type: pairs_init_exec_1
+    233:
+      client_id: 4
+      id: 233
+      order_name: ETH_AVAX_1440T_LONG
+      order_type: pairs_init_exec_1
+    234:
+      client_id: 4
+      id: 234
+      order_name: ETH_AVAX_1440T_SHORT
+      order_type: pairs_init_exec_1
+    235:
+      client_id: 4
+      id: 235
+      order_name: ETH_LINK_5T_LONG
+      order_type: pairs_init_exec_1
+    236:
+      client_id: 4
+      id: 236
+      order_name: ETH_LINK_5T_SHORT
+      order_type: pairs_init_exec_1
+    237:
+      client_id: 4
+      id: 237
+      order_name: ETH_LINK_15T_LONG
+      order_type: pairs_init_exec_1
+    238:
+      client_id: 4
+      id: 238
+      order_name: ETH_LINK_15T_SHORT
+      order_type: pairs_init_exec_1
+    239:
+      client_id: 4
+      id: 239
+      order_name: ETH_LINK_30T_LONG
+      order_type: pairs_init_exec_1
+    240:
+      client_id: 4
+      id: 240
+      order_name: ETH_LINK_30T_SHORT
+      order_type: pairs_init_exec_1
+    241:
+      client_id: 4
+      id: 241
+      order_name: ETH_LINK_60T_LONG
+      order_type: pairs_init_exec_1
+    242:
+      client_id: 4
+      id: 242
+      order_name: ETH_LINK_60T_SHORT
+      order_type: pairs_init_exec_1
+    243:
+      client_id: 4
+      id: 243
+      order_name: ETH_LINK_120T_LONG
+      order_type: pairs_init_exec_1
+    244:
+      client_id: 4
+      id: 244
+      order_name: ETH_LINK_120T_SHORT
+      order_type: pairs_init_exec_1
+    245:
+      client_id: 4
+      id: 245
+      order_name: ETH_LINK_240T_LONG
+      order_type: pairs_init_exec_1
+    246:
+      client_id: 4
+      id: 246
+      order_name: ETH_LINK_240T_SHORT
+      order_type: pairs_init_exec_1
+    247:
+      client_id: 4
+      id: 247
+      order_name: ETH_LINK_480T_LONG
+      order_type: pairs_init_exec_1
+    248:
+      client_id: 4
+      id: 248
+      order_name: ETH_LINK_480T_SHORT
+      order_type: pairs_init_exec_1
+    249:
+      client_id: 4
+      id: 249
+      order_name: ETH_LINK_720T_LONG
+      order_type: pairs_init_exec_1
+    250:
+      client_id: 4
+      id: 250
+      order_name: ETH_LINK_720T_SHORT
+      order_type: pairs_init_exec_1
+    251:
+      client_id: 4
+      id: 251
+      order_name: ETH_LINK_1440T_LONG
+      order_type: pairs_init_exec_1
+    252:
+      client_id: 4
+      id: 252
+      order_name: ETH_LINK_1440T_SHORT
+      order_type: pairs_init_exec_1
+    253:
+      client_id: 4
+      id: 253
+      order_name: ETH_XRP_5T_LONG
+      order_type: pairs_init_exec_1
+    254:
+      client_id: 4
+      id: 254
+      order_name: ETH_XRP_5T_SHORT
+      order_type: pairs_init_exec_1
+    255:
+      client_id: 4
+      id: 255
+      order_name: ETH_XRP_15T_LONG
+      order_type: pairs_init_exec_1
+    256:
+      client_id: 4
+      id: 256
+      order_name: ETH_XRP_15T_SHORT
+      order_type: pairs_init_exec_1
+    257:
+      client_id: 4
+      id: 257
+      order_name: ETH_XRP_30T_LONG
+      order_type: pairs_init_exec_1
+    258:
+      client_id: 4
+      id: 258
+      order_name: ETH_XRP_30T_SHORT
+      order_type: pairs_init_exec_1
+    259:
+      client_id: 4
+      id: 259
+      order_name: ETH_XRP_60T_LONG
+      order_type: pairs_init_exec_1
+    260:
+      client_id: 4
+      id: 260
+      order_name: ETH_XRP_60T_SHORT
+      order_type: pairs_init_exec_1
+    261:
+      client_id: 4
+      id: 261
+      order_name: ETH_XRP_120T_LONG
+      order_type: pairs_init_exec_1
+    262:
+      client_id: 4
+      id: 262
+      order_name: ETH_XRP_120T_SHORT
+      order_type: pairs_init_exec_1
+    263:
+      client_id: 4
+      id: 263
+      order_name: ETH_XRP_240T_LONG
+      order_type: pairs_init_exec_1
+    264:
+      client_id: 4
+      id: 264
+      order_name: ETH_XRP_240T_SHORT
+      order_type: pairs_init_exec_1
+    265:
+      client_id: 4
+      id: 265
+      order_name: ETH_XRP_480T_LONG
+      order_type: pairs_init_exec_1
+    266:
+      client_id: 4
+      id: 266
+      order_name: ETH_XRP_480T_SHORT
+      order_type: pairs_init_exec_1
+    267:
+      client_id: 4
+      id: 267
+      order_name: ETH_XRP_720T_LONG
+      order_type: pairs_init_exec_1
+    268:
+      client_id: 4
+      id: 268
+      order_name: ETH_XRP_720T_SHORT
+      order_type: pairs_init_exec_1
+    269:
+      client_id: 4
+      id: 269
+      order_name: ETH_XRP_1440T_LONG
+      order_type: pairs_init_exec_1
+    270:
+      client_id: 4
+      id: 270
+      order_name: ETH_XRP_1440T_SHORT
+      order_type: pairs_init_exec_1
+    271:
+      client_id: 4
+      id: 271
+      order_name: ETH_ADA_5T_LONG
+      order_type: pairs_init_exec_1
+    272:
+      client_id: 4
+      id: 272
+      order_name: ETH_ADA_5T_SHORT
+      order_type: pairs_init_exec_1
+    273:
+      client_id: 4
+      id: 273
+      order_name: ETH_ADA_15T_LONG
+      order_type: pairs_init_exec_1
+    274:
+      client_id: 4
+      id: 274
+      order_name: ETH_ADA_15T_SHORT
+      order_type: pairs_init_exec_1
+    275:
+      client_id: 4
+      id: 275
+      order_name: ETH_ADA_30T_LONG
+      order_type: pairs_init_exec_1
+    276:
+      client_id: 4
+      id: 276
+      order_name: ETH_ADA_30T_SHORT
+      order_type: pairs_init_exec_1
+    277:
+      client_id: 4
+      id: 277
+      order_name: ETH_ADA_60T_LONG
+      order_type: pairs_init_exec_1
+    278:
+      client_id: 4
+      id: 278
+      order_name: ETH_ADA_60T_SHORT
+      order_type: pairs_init_exec_1
+    279:
+      client_id: 4
+      id: 279
+      order_name: ETH_ADA_120T_LONG
+      order_type: pairs_init_exec_1
+    280:
+      client_id: 4
+      id: 280
+      order_name: ETH_ADA_120T_SHORT
+      order_type: pairs_init_exec_1
+    281:
+      client_id: 4
+      id: 281
+      order_name: ETH_ADA_240T_LONG
+      order_type: pairs_init_exec_1
+    282:
+      client_id: 4
+      id: 282
+      order_name: ETH_ADA_240T_SHORT
+      order_type: pairs_init_exec_1
+    283:
+      client_id: 4
+      id: 283
+      order_name: ETH_ADA_480T_LONG
+      order_type: pairs_init_exec_1
+    284:
+      client_id: 4
+      id: 284
+      order_name: ETH_ADA_480T_SHORT
+      order_type: pairs_init_exec_1
+    285:
+      client_id: 4
+      id: 285
+      order_name: ETH_ADA_720T_LONG
+      order_type: pairs_init_exec_1
+    286:
+      client_id: 4
+      id: 286
+      order_name: ETH_ADA_720T_SHORT
+      order_type: pairs_init_exec_1
+    287:
+      client_id: 4
+      id: 287
+      order_name: ETH_ADA_1440T_LONG
+      order_type: pairs_init_exec_1
+    288:
+      client_id: 4
+      id: 288
+      order_name: ETH_ADA_1440T_SHORT
+      order_type: pairs_init_exec_1
+    289:
+      client_id: 4
+      id: 289
+      order_name: ETH_DOGE_5T_LONG
+      order_type: pairs_init_exec_1
+    290:
+      client_id: 4
+      id: 290
+      order_name: ETH_DOGE_5T_SHORT
+      order_type: pairs_init_exec_1
+    291:
+      client_id: 4
+      id: 291
+      order_name: ETH_DOGE_15T_LONG
+      order_type: pairs_init_exec_1
+    292:
+      client_id: 4
+      id: 292
+      order_name: ETH_DOGE_15T_SHORT
+      order_type: pairs_init_exec_1
+    293:
+      client_id: 4
+      id: 293
+      order_name: ETH_DOGE_30T_LONG
+      order_type: pairs_init_exec_1
+    294:
+      client_id: 4
+      id: 294
+      order_name: ETH_DOGE_30T_SHORT
+      order_type: pairs_init_exec_1
+    295:
+      client_id: 4
+      id: 295
+      order_name: ETH_DOGE_60T_LONG
+      order_type: pairs_init_exec_1
+    296:
+      client_id: 4
+      id: 296
+      order_name: ETH_DOGE_60T_SHORT
+      order_type: pairs_init_exec_1
+    297:
+      client_id: 4
+      id: 297
+      order_name: ETH_DOGE_120T_LONG
+      order_type: pairs_init_exec_1
+    298:
+      client_id: 4
+      id: 298
+      order_name: ETH_DOGE_120T_SHORT
+      order_type: pairs_init_exec_1
+    299:
+      client_id: 4
+      id: 299
+      order_name: ETH_DOGE_240T_LONG
+      order_type: pairs_init_exec_1
+    300:
+      client_id: 4
+      id: 300
+      order_name: ETH_DOGE_240T_SHORT
+      order_type: pairs_init_exec_1
+    301:
+      client_id: 4
+      id: 301
+      order_name: ETH_DOGE_480T_LONG
+      order_type: pairs_init_exec_1
+    302:
+      client_id: 4
+      id: 302
+      order_name: ETH_DOGE_480T_SHORT
+      order_type: pairs_init_exec_1
+    303:
+      client_id: 4
+      id: 303
+      order_name: ETH_DOGE_720T_LONG
+      order_type: pairs_init_exec_1
+    304:
+      client_id: 4
+      id: 304
+      order_name: ETH_DOGE_720T_SHORT
+      order_type: pairs_init_exec_1
+    305:
+      client_id: 4
+      id: 305
+      order_name: ETH_DOGE_1440T_LONG
+      order_type: pairs_init_exec_1
+    306:
+      client_id: 4
+      id: 306
+      order_name: ETH_DOGE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    307:
+      client_id: 4
+      id: 307
+      order_name: BNB_AAVE_5T_LONG
+      order_type: pairs_init_exec_1
+    308:
+      client_id: 4
+      id: 308
+      order_name: BNB_AAVE_5T_SHORT
+      order_type: pairs_init_exec_1
+    309:
+      client_id: 4
+      id: 309
+      order_name: BNB_AAVE_15T_LONG
+      order_type: pairs_init_exec_1
+    310:
+      client_id: 4
+      id: 310
+      order_name: BNB_AAVE_15T_SHORT
+      order_type: pairs_init_exec_1
+    311:
+      client_id: 4
+      id: 311
+      order_name: BNB_AAVE_30T_LONG
+      order_type: pairs_init_exec_1
+    312:
+      client_id: 4
+      id: 312
+      order_name: BNB_AAVE_30T_SHORT
+      order_type: pairs_init_exec_1
+    313:
+      client_id: 4
+      id: 313
+      order_name: BNB_AAVE_60T_LONG
+      order_type: pairs_init_exec_1
+    314:
+      client_id: 4
+      id: 314
+      order_name: BNB_AAVE_60T_SHORT
+      order_type: pairs_init_exec_1
+    315:
+      client_id: 4
+      id: 315
+      order_name: BNB_AAVE_120T_LONG
+      order_type: pairs_init_exec_1
+    316:
+      client_id: 4
+      id: 316
+      order_name: BNB_AAVE_120T_SHORT
+      order_type: pairs_init_exec_1
+    317:
+      client_id: 4
+      id: 317
+      order_name: BNB_AAVE_240T_LONG
+      order_type: pairs_init_exec_1
+    318:
+      client_id: 4
+      id: 318
+      order_name: BNB_AAVE_240T_SHORT
+      order_type: pairs_init_exec_1
+    319:
+      client_id: 4
+      id: 319
+      order_name: BNB_AAVE_480T_LONG
+      order_type: pairs_init_exec_1
+    320:
+      client_id: 4
+      id: 320
+      order_name: BNB_AAVE_480T_SHORT
+      order_type: pairs_init_exec_1
+    321:
+      client_id: 4
+      id: 321
+      order_name: BNB_AAVE_720T_LONG
+      order_type: pairs_init_exec_1
+    322:
+      client_id: 4
+      id: 322
+      order_name: BNB_AAVE_720T_SHORT
+      order_type: pairs_init_exec_1
+    323:
+      client_id: 4
+      id: 323
+      order_name: BNB_AAVE_1440T_LONG
+      order_type: pairs_init_exec_1
+    324:
+      client_id: 4
+      id: 324
+      order_name: BNB_AAVE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    325:
+      client_id: 4
+      id: 325
+      order_name: BNB_SOL_5T_LONG
+      order_type: pairs_init_exec_1
+    326:
+      client_id: 4
+      id: 326
+      order_name: BNB_SOL_5T_SHORT
+      order_type: pairs_init_exec_1
+    327:
+      client_id: 4
+      id: 327
+      order_name: BNB_SOL_15T_LONG
+      order_type: pairs_init_exec_1
+    328:
+      client_id: 4
+      id: 328
+      order_name: BNB_SOL_15T_SHORT
+      order_type: pairs_init_exec_1
+    329:
+      client_id: 4
+      id: 329
+      order_name: BNB_SOL_30T_LONG
+      order_type: pairs_init_exec_1
+    330:
+      client_id: 4
+      id: 330
+      order_name: BNB_SOL_30T_SHORT
+      order_type: pairs_init_exec_1
+    331:
+      client_id: 4
+      id: 331
+      order_name: BNB_SOL_60T_LONG
+      order_type: pairs_init_exec_1
+    332:
+      client_id: 4
+      id: 332
+      order_name: BNB_SOL_60T_SHORT
+      order_type: pairs_init_exec_1
+    333:
+      client_id: 4
+      id: 333
+      order_name: BNB_SOL_120T_LONG
+      order_type: pairs_init_exec_1
+    334:
+      client_id: 4
+      id: 334
+      order_name: BNB_SOL_120T_SHORT
+      order_type: pairs_init_exec_1
+    335:
+      client_id: 4
+      id: 335
+      order_name: BNB_SOL_240T_LONG
+      order_type: pairs_init_exec_1
+    336:
+      client_id: 4
+      id: 336
+      order_name: BNB_SOL_240T_SHORT
+      order_type: pairs_init_exec_1
+    337:
+      client_id: 4
+      id: 337
+      order_name: BNB_SOL_480T_LONG
+      order_type: pairs_init_exec_1
+    338:
+      client_id: 4
+      id: 338
+      order_name: BNB_SOL_480T_SHORT
+      order_type: pairs_init_exec_1
+    339:
+      client_id: 4
+      id: 339
+      order_name: BNB_SOL_720T_LONG
+      order_type: pairs_init_exec_1
+    340:
+      client_id: 4
+      id: 340
+      order_name: BNB_SOL_720T_SHORT
+      order_type: pairs_init_exec_1
+    341:
+      client_id: 4
+      id: 341
+      order_name: BNB_SOL_1440T_LONG
+      order_type: pairs_init_exec_1
+    342:
+      client_id: 4
+      id: 342
+      order_name: BNB_SOL_1440T_SHORT
+      order_type: pairs_init_exec_1
+    343:
+      client_id: 4
+      id: 343
+      order_name: BNB_AVAX_5T_LONG
+      order_type: pairs_init_exec_1
+    344:
+      client_id: 4
+      id: 344
+      order_name: BNB_AVAX_5T_SHORT
+      order_type: pairs_init_exec_1
+    345:
+      client_id: 4
+      id: 345
+      order_name: BNB_AVAX_15T_LONG
+      order_type: pairs_init_exec_1
+    346:
+      client_id: 4
+      id: 346
+      order_name: BNB_AVAX_15T_SHORT
+      order_type: pairs_init_exec_1
+    347:
+      client_id: 4
+      id: 347
+      order_name: BNB_AVAX_30T_LONG
+      order_type: pairs_init_exec_1
+    348:
+      client_id: 4
+      id: 348
+      order_name: BNB_AVAX_30T_SHORT
+      order_type: pairs_init_exec_1
+    349:
+      client_id: 4
+      id: 349
+      order_name: BNB_AVAX_60T_LONG
+      order_type: pairs_init_exec_1
+    350:
+      client_id: 4
+      id: 350
+      order_name: BNB_AVAX_60T_SHORT
+      order_type: pairs_init_exec_1
+    351:
+      client_id: 4
+      id: 351
+      order_name: BNB_AVAX_120T_LONG
+      order_type: pairs_init_exec_1
+    352:
+      client_id: 4
+      id: 352
+      order_name: BNB_AVAX_120T_SHORT
+      order_type: pairs_init_exec_1
+    353:
+      client_id: 4
+      id: 353
+      order_name: BNB_AVAX_240T_LONG
+      order_type: pairs_init_exec_1
+    354:
+      client_id: 4
+      id: 354
+      order_name: BNB_AVAX_240T_SHORT
+      order_type: pairs_init_exec_1
+    355:
+      client_id: 4
+      id: 355
+      order_name: BNB_AVAX_480T_LONG
+      order_type: pairs_init_exec_1
+    356:
+      client_id: 4
+      id: 356
+      order_name: BNB_AVAX_480T_SHORT
+      order_type: pairs_init_exec_1
+    357:
+      client_id: 4
+      id: 357
+      order_name: BNB_AVAX_720T_LONG
+      order_type: pairs_init_exec_1
+    358:
+      client_id: 4
+      id: 358
+      order_name: BNB_AVAX_720T_SHORT
+      order_type: pairs_init_exec_1
+    359:
+      client_id: 4
+      id: 359
+      order_name: BNB_AVAX_1440T_LONG
+      order_type: pairs_init_exec_1
+    360:
+      client_id: 4
+      id: 360
+      order_name: BNB_AVAX_1440T_SHORT
+      order_type: pairs_init_exec_1
+    361:
+      client_id: 4
+      id: 361
+      order_name: BNB_LINK_5T_LONG
+      order_type: pairs_init_exec_1
+    362:
+      client_id: 4
+      id: 362
+      order_name: BNB_LINK_5T_SHORT
+      order_type: pairs_init_exec_1
+    363:
+      client_id: 4
+      id: 363
+      order_name: BNB_LINK_15T_LONG
+      order_type: pairs_init_exec_1
+    364:
+      client_id: 4
+      id: 364
+      order_name: BNB_LINK_15T_SHORT
+      order_type: pairs_init_exec_1
+    365:
+      client_id: 4
+      id: 365
+      order_name: BNB_LINK_30T_LONG
+      order_type: pairs_init_exec_1
+    366:
+      client_id: 4
+      id: 366
+      order_name: BNB_LINK_30T_SHORT
+      order_type: pairs_init_exec_1
+    367:
+      client_id: 4
+      id: 367
+      order_name: BNB_LINK_60T_LONG
+      order_type: pairs_init_exec_1
+    368:
+      client_id: 4
+      id: 368
+      order_name: BNB_LINK_60T_SHORT
+      order_type: pairs_init_exec_1
+    369:
+      client_id: 4
+      id: 369
+      order_name: BNB_LINK_120T_LONG
+      order_type: pairs_init_exec_1
+    370:
+      client_id: 4
+      id: 370
+      order_name: BNB_LINK_120T_SHORT
+      order_type: pairs_init_exec_1
+    371:
+      client_id: 4
+      id: 371
+      order_name: BNB_LINK_240T_LONG
+      order_type: pairs_init_exec_1
+    372:
+      client_id: 4
+      id: 372
+      order_name: BNB_LINK_240T_SHORT
+      order_type: pairs_init_exec_1
+    373:
+      client_id: 4
+      id: 373
+      order_name: BNB_LINK_480T_LONG
+      order_type: pairs_init_exec_1
+    374:
+      client_id: 4
+      id: 374
+      order_name: BNB_LINK_480T_SHORT
+      order_type: pairs_init_exec_1
+    375:
+      client_id: 4
+      id: 375
+      order_name: BNB_LINK_720T_LONG
+      order_type: pairs_init_exec_1
+    376:
+      client_id: 4
+      id: 376
+      order_name: BNB_LINK_720T_SHORT
+      order_type: pairs_init_exec_1
+    377:
+      client_id: 4
+      id: 377
+      order_name: BNB_LINK_1440T_LONG
+      order_type: pairs_init_exec_1
+    378:
+      client_id: 4
+      id: 378
+      order_name: BNB_LINK_1440T_SHORT
+      order_type: pairs_init_exec_1
+    379:
+      client_id: 4
+      id: 379
+      order_name: BNB_XRP_5T_LONG
+      order_type: pairs_init_exec_1
+    380:
+      client_id: 4
+      id: 380
+      order_name: BNB_XRP_5T_SHORT
+      order_type: pairs_init_exec_1
+    381:
+      client_id: 4
+      id: 381
+      order_name: BNB_XRP_15T_LONG
+      order_type: pairs_init_exec_1
+    382:
+      client_id: 4
+      id: 382
+      order_name: BNB_XRP_15T_SHORT
+      order_type: pairs_init_exec_1
+    383:
+      client_id: 4
+      id: 383
+      order_name: BNB_XRP_30T_LONG
+      order_type: pairs_init_exec_1
+    384:
+      client_id: 4
+      id: 384
+      order_name: BNB_XRP_30T_SHORT
+      order_type: pairs_init_exec_1
+    385:
+      client_id: 4
+      id: 385
+      order_name: BNB_XRP_60T_LONG
+      order_type: pairs_init_exec_1
+    386:
+      client_id: 4
+      id: 386
+      order_name: BNB_XRP_60T_SHORT
+      order_type: pairs_init_exec_1
+    387:
+      client_id: 4
+      id: 387
+      order_name: BNB_XRP_120T_LONG
+      order_type: pairs_init_exec_1
+    388:
+      client_id: 4
+      id: 388
+      order_name: BNB_XRP_120T_SHORT
+      order_type: pairs_init_exec_1
+    389:
+      client_id: 4
+      id: 389
+      order_name: BNB_XRP_240T_LONG
+      order_type: pairs_init_exec_1
+    390:
+      client_id: 4
+      id: 390
+      order_name: BNB_XRP_240T_SHORT
+      order_type: pairs_init_exec_1
+    391:
+      client_id: 4
+      id: 391
+      order_name: BNB_XRP_480T_LONG
+      order_type: pairs_init_exec_1
+    392:
+      client_id: 4
+      id: 392
+      order_name: BNB_XRP_480T_SHORT
+      order_type: pairs_init_exec_1
+    393:
+      client_id: 4
+      id: 393
+      order_name: BNB_XRP_720T_LONG
+      order_type: pairs_init_exec_1
+    394:
+      client_id: 4
+      id: 394
+      order_name: BNB_XRP_720T_SHORT
+      order_type: pairs_init_exec_1
+    395:
+      client_id: 4
+      id: 395
+      order_name: BNB_XRP_1440T_LONG
+      order_type: pairs_init_exec_1
+    396:
+      client_id: 4
+      id: 396
+      order_name: BNB_XRP_1440T_SHORT
+      order_type: pairs_init_exec_1
+    397:
+      client_id: 4
+      id: 397
+      order_name: BNB_ADA_5T_LONG
+      order_type: pairs_init_exec_1
+    398:
+      client_id: 4
+      id: 398
+      order_name: BNB_ADA_5T_SHORT
+      order_type: pairs_init_exec_1
+    399:
+      client_id: 4
+      id: 399
+      order_name: BNB_ADA_15T_LONG
+      order_type: pairs_init_exec_1
+    400:
+      client_id: 4
+      id: 400
+      order_name: BNB_ADA_15T_SHORT
+      order_type: pairs_init_exec_1
+    401:
+      client_id: 4
+      id: 401
+      order_name: BNB_ADA_30T_LONG
+      order_type: pairs_init_exec_1
+    402:
+      client_id: 4
+      id: 402
+      order_name: BNB_ADA_30T_SHORT
+      order_type: pairs_init_exec_1
+    403:
+      client_id: 4
+      id: 403
+      order_name: BNB_ADA_60T_LONG
+      order_type: pairs_init_exec_1
+    404:
+      client_id: 4
+      id: 404
+      order_name: BNB_ADA_60T_SHORT
+      order_type: pairs_init_exec_1
+    405:
+      client_id: 4
+      id: 405
+      order_name: BNB_ADA_120T_LONG
+      order_type: pairs_init_exec_1
+    406:
+      client_id: 4
+      id: 406
+      order_name: BNB_ADA_120T_SHORT
+      order_type: pairs_init_exec_1
+    407:
+      client_id: 4
+      id: 407
+      order_name: BNB_ADA_240T_LONG
+      order_type: pairs_init_exec_1
+    408:
+      client_id: 4
+      id: 408
+      order_name: BNB_ADA_240T_SHORT
+      order_type: pairs_init_exec_1
+    409:
+      client_id: 4
+      id: 409
+      order_name: BNB_ADA_480T_LONG
+      order_type: pairs_init_exec_1
+    410:
+      client_id: 4
+      id: 410
+      order_name: BNB_ADA_480T_SHORT
+      order_type: pairs_init_exec_1
+    411:
+      client_id: 4
+      id: 411
+      order_name: BNB_ADA_720T_LONG
+      order_type: pairs_init_exec_1
+    412:
+      client_id: 4
+      id: 412
+      order_name: BNB_ADA_720T_SHORT
+      order_type: pairs_init_exec_1
+    413:
+      client_id: 4
+      id: 413
+      order_name: BNB_ADA_1440T_LONG
+      order_type: pairs_init_exec_1
+    414:
+      client_id: 4
+      id: 414
+      order_name: BNB_ADA_1440T_SHORT
+      order_type: pairs_init_exec_1
+    415:
+      client_id: 4
+      id: 415
+      order_name: BNB_DOGE_5T_LONG
+      order_type: pairs_init_exec_1
+    416:
+      client_id: 4
+      id: 416
+      order_name: BNB_DOGE_5T_SHORT
+      order_type: pairs_init_exec_1
+    417:
+      client_id: 4
+      id: 417
+      order_name: BNB_DOGE_15T_LONG
+      order_type: pairs_init_exec_1
+    418:
+      client_id: 4
+      id: 418
+      order_name: BNB_DOGE_15T_SHORT
+      order_type: pairs_init_exec_1
+    419:
+      client_id: 4
+      id: 419
+      order_name: BNB_DOGE_30T_LONG
+      order_type: pairs_init_exec_1
+    420:
+      client_id: 4
+      id: 420
+      order_name: BNB_DOGE_30T_SHORT
+      order_type: pairs_init_exec_1
+    421:
+      client_id: 4
+      id: 421
+      order_name: BNB_DOGE_60T_LONG
+      order_type: pairs_init_exec_1
+    422:
+      client_id: 4
+      id: 422
+      order_name: BNB_DOGE_60T_SHORT
+      order_type: pairs_init_exec_1
+    423:
+      client_id: 4
+      id: 423
+      order_name: BNB_DOGE_120T_LONG
+      order_type: pairs_init_exec_1
+    424:
+      client_id: 4
+      id: 424
+      order_name: BNB_DOGE_120T_SHORT
+      order_type: pairs_init_exec_1
+    425:
+      client_id: 4
+      id: 425
+      order_name: BNB_DOGE_240T_LONG
+      order_type: pairs_init_exec_1
+    426:
+      client_id: 4
+      id: 426
+      order_name: BNB_DOGE_240T_SHORT
+      order_type: pairs_init_exec_1
+    427:
+      client_id: 4
+      id: 427
+      order_name: BNB_DOGE_480T_LONG
+      order_type: pairs_init_exec_1
+    428:
+      client_id: 4
+      id: 428
+      order_name: BNB_DOGE_480T_SHORT
+      order_type: pairs_init_exec_1
+    429:
+      client_id: 4
+      id: 429
+      order_name: BNB_DOGE_720T_LONG
+      order_type: pairs_init_exec_1
+    430:
+      client_id: 4
+      id: 430
+      order_name: BNB_DOGE_720T_SHORT
+      order_type: pairs_init_exec_1
+    431:
+      client_id: 4
+      id: 431
+      order_name: BNB_DOGE_1440T_LONG
+      order_type: pairs_init_exec_1
+    432:
+      client_id: 4
+      id: 432
+      order_name: BNB_DOGE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    433:
+      client_id: 4
+      id: 433
+      order_name: AAVE_SOL_5T_LONG
+      order_type: pairs_init_exec_1
+    434:
+      client_id: 4
+      id: 434
+      order_name: AAVE_SOL_5T_SHORT
+      order_type: pairs_init_exec_1
+    435:
+      client_id: 4
+      id: 435
+      order_name: AAVE_SOL_15T_LONG
+      order_type: pairs_init_exec_1
+    436:
+      client_id: 4
+      id: 436
+      order_name: AAVE_SOL_15T_SHORT
+      order_type: pairs_init_exec_1
+    437:
+      client_id: 4
+      id: 437
+      order_name: AAVE_SOL_30T_LONG
+      order_type: pairs_init_exec_1
+    438:
+      client_id: 4
+      id: 438
+      order_name: AAVE_SOL_30T_SHORT
+      order_type: pairs_init_exec_1
+    439:
+      client_id: 4
+      id: 439
+      order_name: AAVE_SOL_60T_LONG
+      order_type: pairs_init_exec_1
+    440:
+      client_id: 4
+      id: 440
+      order_name: AAVE_SOL_60T_SHORT
+      order_type: pairs_init_exec_1
+    441:
+      client_id: 4
+      id: 441
+      order_name: AAVE_SOL_120T_LONG
+      order_type: pairs_init_exec_1
+    442:
+      client_id: 4
+      id: 442
+      order_name: AAVE_SOL_120T_SHORT
+      order_type: pairs_init_exec_1
+    443:
+      client_id: 4
+      id: 443
+      order_name: AAVE_SOL_240T_LONG
+      order_type: pairs_init_exec_1
+    444:
+      client_id: 4
+      id: 444
+      order_name: AAVE_SOL_240T_SHORT
+      order_type: pairs_init_exec_1
+    445:
+      client_id: 4
+      id: 445
+      order_name: AAVE_SOL_480T_LONG
+      order_type: pairs_init_exec_1
+    446:
+      client_id: 4
+      id: 446
+      order_name: AAVE_SOL_480T_SHORT
+      order_type: pairs_init_exec_1
+    447:
+      client_id: 4
+      id: 447
+      order_name: AAVE_SOL_720T_LONG
+      order_type: pairs_init_exec_1
+    448:
+      client_id: 4
+      id: 448
+      order_name: AAVE_SOL_720T_SHORT
+      order_type: pairs_init_exec_1
+    449:
+      client_id: 4
+      id: 449
+      order_name: AAVE_SOL_1440T_LONG
+      order_type: pairs_init_exec_1
+    450:
+      client_id: 4
+      id: 450
+      order_name: AAVE_SOL_1440T_SHORT
+      order_type: pairs_init_exec_1
+    451:
+      client_id: 4
+      id: 451
+      order_name: AAVE_AVAX_5T_LONG
+      order_type: pairs_init_exec_1
+    452:
+      client_id: 4
+      id: 452
+      order_name: AAVE_AVAX_5T_SHORT
+      order_type: pairs_init_exec_1
+    453:
+      client_id: 4
+      id: 453
+      order_name: AAVE_AVAX_15T_LONG
+      order_type: pairs_init_exec_1
+    454:
+      client_id: 4
+      id: 454
+      order_name: AAVE_AVAX_15T_SHORT
+      order_type: pairs_init_exec_1
+    455:
+      client_id: 4
+      id: 455
+      order_name: AAVE_AVAX_30T_LONG
+      order_type: pairs_init_exec_1
+    456:
+      client_id: 4
+      id: 456
+      order_name: AAVE_AVAX_30T_SHORT
+      order_type: pairs_init_exec_1
+    457:
+      client_id: 4
+      id: 457
+      order_name: AAVE_AVAX_60T_LONG
+      order_type: pairs_init_exec_1
+    458:
+      client_id: 4
+      id: 458
+      order_name: AAVE_AVAX_60T_SHORT
+      order_type: pairs_init_exec_1
+    459:
+      client_id: 4
+      id: 459
+      order_name: AAVE_AVAX_120T_LONG
+      order_type: pairs_init_exec_1
+    460:
+      client_id: 4
+      id: 460
+      order_name: AAVE_AVAX_120T_SHORT
+      order_type: pairs_init_exec_1
+    461:
+      client_id: 4
+      id: 461
+      order_name: AAVE_AVAX_240T_LONG
+      order_type: pairs_init_exec_1
+    462:
+      client_id: 4
+      id: 462
+      order_name: AAVE_AVAX_240T_SHORT
+      order_type: pairs_init_exec_1
+    463:
+      client_id: 4
+      id: 463
+      order_name: AAVE_AVAX_480T_LONG
+      order_type: pairs_init_exec_1
+    464:
+      client_id: 4
+      id: 464
+      order_name: AAVE_AVAX_480T_SHORT
+      order_type: pairs_init_exec_1
+    465:
+      client_id: 4
+      id: 465
+      order_name: AAVE_AVAX_720T_LONG
+      order_type: pairs_init_exec_1
+    466:
+      client_id: 4
+      id: 466
+      order_name: AAVE_AVAX_720T_SHORT
+      order_type: pairs_init_exec_1
+    467:
+      client_id: 4
+      id: 467
+      order_name: AAVE_AVAX_1440T_LONG
+      order_type: pairs_init_exec_1
+    468:
+      client_id: 4
+      id: 468
+      order_name: AAVE_AVAX_1440T_SHORT
+      order_type: pairs_init_exec_1
+    469:
+      client_id: 4
+      id: 469
+      order_name: AAVE_LINK_5T_LONG
+      order_type: pairs_init_exec_1
+    470:
+      client_id: 4
+      id: 470
+      order_name: AAVE_LINK_5T_SHORT
+      order_type: pairs_init_exec_1
+    471:
+      client_id: 4
+      id: 471
+      order_name: AAVE_LINK_15T_LONG
+      order_type: pairs_init_exec_1
+    472:
+      client_id: 4
+      id: 472
+      order_name: AAVE_LINK_15T_SHORT
+      order_type: pairs_init_exec_1
+    473:
+      client_id: 4
+      id: 473
+      order_name: AAVE_LINK_30T_LONG
+      order_type: pairs_init_exec_1
+    474:
+      client_id: 4
+      id: 474
+      order_name: AAVE_LINK_30T_SHORT
+      order_type: pairs_init_exec_1
+    475:
+      client_id: 4
+      id: 475
+      order_name: AAVE_LINK_60T_LONG
+      order_type: pairs_init_exec_1
+    476:
+      client_id: 4
+      id: 476
+      order_name: AAVE_LINK_60T_SHORT
+      order_type: pairs_init_exec_1
+    477:
+      client_id: 4
+      id: 477
+      order_name: AAVE_LINK_120T_LONG
+      order_type: pairs_init_exec_1
+    478:
+      client_id: 4
+      id: 478
+      order_name: AAVE_LINK_120T_SHORT
+      order_type: pairs_init_exec_1
+    479:
+      client_id: 4
+      id: 479
+      order_name: AAVE_LINK_240T_LONG
+      order_type: pairs_init_exec_1
+    480:
+      client_id: 4
+      id: 480
+      order_name: AAVE_LINK_240T_SHORT
+      order_type: pairs_init_exec_1
+    481:
+      client_id: 4
+      id: 481
+      order_name: AAVE_LINK_480T_LONG
+      order_type: pairs_init_exec_1
+    482:
+      client_id: 4
+      id: 482
+      order_name: AAVE_LINK_480T_SHORT
+      order_type: pairs_init_exec_1
+    483:
+      client_id: 4
+      id: 483
+      order_name: AAVE_LINK_720T_LONG
+      order_type: pairs_init_exec_1
+    484:
+      client_id: 4
+      id: 484
+      order_name: AAVE_LINK_720T_SHORT
+      order_type: pairs_init_exec_1
+    485:
+      client_id: 4
+      id: 485
+      order_name: AAVE_LINK_1440T_LONG
+      order_type: pairs_init_exec_1
+    486:
+      client_id: 4
+      id: 486
+      order_name: AAVE_LINK_1440T_SHORT
+      order_type: pairs_init_exec_1
+    487:
+      client_id: 4
+      id: 487
+      order_name: AAVE_XRP_5T_LONG
+      order_type: pairs_init_exec_1
+    488:
+      client_id: 4
+      id: 488
+      order_name: AAVE_XRP_5T_SHORT
+      order_type: pairs_init_exec_1
+    489:
+      client_id: 4
+      id: 489
+      order_name: AAVE_XRP_15T_LONG
+      order_type: pairs_init_exec_1
+    490:
+      client_id: 4
+      id: 490
+      order_name: AAVE_XRP_15T_SHORT
+      order_type: pairs_init_exec_1
+    491:
+      client_id: 4
+      id: 491
+      order_name: AAVE_XRP_30T_LONG
+      order_type: pairs_init_exec_1
+    492:
+      client_id: 4
+      id: 492
+      order_name: AAVE_XRP_30T_SHORT
+      order_type: pairs_init_exec_1
+    493:
+      client_id: 4
+      id: 493
+      order_name: AAVE_XRP_60T_LONG
+      order_type: pairs_init_exec_1
+    494:
+      client_id: 4
+      id: 494
+      order_name: AAVE_XRP_60T_SHORT
+      order_type: pairs_init_exec_1
+    495:
+      client_id: 4
+      id: 495
+      order_name: AAVE_XRP_120T_LONG
+      order_type: pairs_init_exec_1
+    496:
+      client_id: 4
+      id: 496
+      order_name: AAVE_XRP_120T_SHORT
+      order_type: pairs_init_exec_1
+    497:
+      client_id: 4
+      id: 497
+      order_name: AAVE_XRP_240T_LONG
+      order_type: pairs_init_exec_1
+    498:
+      client_id: 4
+      id: 498
+      order_name: AAVE_XRP_240T_SHORT
+      order_type: pairs_init_exec_1
+    499:
+      client_id: 4
+      id: 499
+      order_name: AAVE_XRP_480T_LONG
+      order_type: pairs_init_exec_1
+    500:
+      client_id: 4
+      id: 500
+      order_name: AAVE_XRP_480T_SHORT
+      order_type: pairs_init_exec_1
+    501:
+      client_id: 4
+      id: 501
+      order_name: AAVE_XRP_720T_LONG
+      order_type: pairs_init_exec_1
+    502:
+      client_id: 4
+      id: 502
+      order_name: AAVE_XRP_720T_SHORT
+      order_type: pairs_init_exec_1
+    503:
+      client_id: 4
+      id: 503
+      order_name: AAVE_XRP_1440T_LONG
+      order_type: pairs_init_exec_1
+    504:
+      client_id: 4
+      id: 504
+      order_name: AAVE_XRP_1440T_SHORT
+      order_type: pairs_init_exec_1
+    505:
+      client_id: 4
+      id: 505
+      order_name: AAVE_ADA_5T_LONG
+      order_type: pairs_init_exec_1
+    506:
+      client_id: 4
+      id: 506
+      order_name: AAVE_ADA_5T_SHORT
+      order_type: pairs_init_exec_1
+    507:
+      client_id: 4
+      id: 507
+      order_name: AAVE_ADA_15T_LONG
+      order_type: pairs_init_exec_1
+    508:
+      client_id: 4
+      id: 508
+      order_name: AAVE_ADA_15T_SHORT
+      order_type: pairs_init_exec_1
+    509:
+      client_id: 4
+      id: 509
+      order_name: AAVE_ADA_30T_LONG
+      order_type: pairs_init_exec_1
+    510:
+      client_id: 4
+      id: 510
+      order_name: AAVE_ADA_30T_SHORT
+      order_type: pairs_init_exec_1
+    511:
+      client_id: 4
+      id: 511
+      order_name: AAVE_ADA_60T_LONG
+      order_type: pairs_init_exec_1
+    512:
+      client_id: 4
+      id: 512
+      order_name: AAVE_ADA_60T_SHORT
+      order_type: pairs_init_exec_1
+    513:
+      client_id: 4
+      id: 513
+      order_name: AAVE_ADA_120T_LONG
+      order_type: pairs_init_exec_1
+    514:
+      client_id: 4
+      id: 514
+      order_name: AAVE_ADA_120T_SHORT
+      order_type: pairs_init_exec_1
+    515:
+      client_id: 4
+      id: 515
+      order_name: AAVE_ADA_240T_LONG
+      order_type: pairs_init_exec_1
+    516:
+      client_id: 4
+      id: 516
+      order_name: AAVE_ADA_240T_SHORT
+      order_type: pairs_init_exec_1
+    517:
+      client_id: 4
+      id: 517
+      order_name: AAVE_ADA_480T_LONG
+      order_type: pairs_init_exec_1
+    518:
+      client_id: 4
+      id: 518
+      order_name: AAVE_ADA_480T_SHORT
+      order_type: pairs_init_exec_1
+    519:
+      client_id: 4
+      id: 519
+      order_name: AAVE_ADA_720T_LONG
+      order_type: pairs_init_exec_1
+    520:
+      client_id: 4
+      id: 520
+      order_name: AAVE_ADA_720T_SHORT
+      order_type: pairs_init_exec_1
+    521:
+      client_id: 4
+      id: 521
+      order_name: AAVE_ADA_1440T_LONG
+      order_type: pairs_init_exec_1
+    522:
+      client_id: 4
+      id: 522
+      order_name: AAVE_ADA_1440T_SHORT
+      order_type: pairs_init_exec_1
+    523:
+      client_id: 4
+      id: 523
+      order_name: AAVE_DOGE_5T_LONG
+      order_type: pairs_init_exec_1
+    524:
+      client_id: 4
+      id: 524
+      order_name: AAVE_DOGE_5T_SHORT
+      order_type: pairs_init_exec_1
+    525:
+      client_id: 4
+      id: 525
+      order_name: AAVE_DOGE_15T_LONG
+      order_type: pairs_init_exec_1
+    526:
+      client_id: 4
+      id: 526
+      order_name: AAVE_DOGE_15T_SHORT
+      order_type: pairs_init_exec_1
+    527:
+      client_id: 4
+      id: 527
+      order_name: AAVE_DOGE_30T_LONG
+      order_type: pairs_init_exec_1
+    528:
+      client_id: 4
+      id: 528
+      order_name: AAVE_DOGE_30T_SHORT
+      order_type: pairs_init_exec_1
+    529:
+      client_id: 4
+      id: 529
+      order_name: AAVE_DOGE_60T_LONG
+      order_type: pairs_init_exec_1
+    530:
+      client_id: 4
+      id: 530
+      order_name: AAVE_DOGE_60T_SHORT
+      order_type: pairs_init_exec_1
+    531:
+      client_id: 4
+      id: 531
+      order_name: AAVE_DOGE_120T_LONG
+      order_type: pairs_init_exec_1
+    532:
+      client_id: 4
+      id: 532
+      order_name: AAVE_DOGE_120T_SHORT
+      order_type: pairs_init_exec_1
+    533:
+      client_id: 4
+      id: 533
+      order_name: AAVE_DOGE_240T_LONG
+      order_type: pairs_init_exec_1
+    534:
+      client_id: 4
+      id: 534
+      order_name: AAVE_DOGE_240T_SHORT
+      order_type: pairs_init_exec_1
+    535:
+      client_id: 4
+      id: 535
+      order_name: AAVE_DOGE_480T_LONG
+      order_type: pairs_init_exec_1
+    536:
+      client_id: 4
+      id: 536
+      order_name: AAVE_DOGE_480T_SHORT
+      order_type: pairs_init_exec_1
+    537:
+      client_id: 4
+      id: 537
+      order_name: AAVE_DOGE_720T_LONG
+      order_type: pairs_init_exec_1
+    538:
+      client_id: 4
+      id: 538
+      order_name: AAVE_DOGE_720T_SHORT
+      order_type: pairs_init_exec_1
+    539:
+      client_id: 4
+      id: 539
+      order_name: AAVE_DOGE_1440T_LONG
+      order_type: pairs_init_exec_1
+    540:
+      client_id: 4
+      id: 540
+      order_name: AAVE_DOGE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    541:
+      client_id: 4
+      id: 541
+      order_name: SOL_AVAX_5T_LONG
+      order_type: pairs_init_exec_1
+    542:
+      client_id: 4
+      id: 542
+      order_name: SOL_AVAX_5T_SHORT
+      order_type: pairs_init_exec_1
+    543:
+      client_id: 4
+      id: 543
+      order_name: SOL_AVAX_15T_LONG
+      order_type: pairs_init_exec_1
+    544:
+      client_id: 4
+      id: 544
+      order_name: SOL_AVAX_15T_SHORT
+      order_type: pairs_init_exec_1
+    545:
+      client_id: 4
+      id: 545
+      order_name: SOL_AVAX_30T_LONG
+      order_type: pairs_init_exec_1
+    546:
+      client_id: 4
+      id: 546
+      order_name: SOL_AVAX_30T_SHORT
+      order_type: pairs_init_exec_1
+    547:
+      client_id: 4
+      id: 547
+      order_name: SOL_AVAX_60T_LONG
+      order_type: pairs_init_exec_1
+    548:
+      client_id: 4
+      id: 548
+      order_name: SOL_AVAX_60T_SHORT
+      order_type: pairs_init_exec_1
+    549:
+      client_id: 4
+      id: 549
+      order_name: SOL_AVAX_120T_LONG
+      order_type: pairs_init_exec_1
+    550:
+      client_id: 4
+      id: 550
+      order_name: SOL_AVAX_120T_SHORT
+      order_type: pairs_init_exec_1
+    551:
+      client_id: 4
+      id: 551
+      order_name: SOL_AVAX_240T_LONG
+      order_type: pairs_init_exec_1
+    552:
+      client_id: 4
+      id: 552
+      order_name: SOL_AVAX_240T_SHORT
+      order_type: pairs_init_exec_1
+    553:
+      client_id: 4
+      id: 553
+      order_name: SOL_AVAX_480T_LONG
+      order_type: pairs_init_exec_1
+    554:
+      client_id: 4
+      id: 554
+      order_name: SOL_AVAX_480T_SHORT
+      order_type: pairs_init_exec_1
+    555:
+      client_id: 4
+      id: 555
+      order_name: SOL_AVAX_720T_LONG
+      order_type: pairs_init_exec_1
+    556:
+      client_id: 4
+      id: 556
+      order_name: SOL_AVAX_720T_SHORT
+      order_type: pairs_init_exec_1
+    557:
+      client_id: 4
+      id: 557
+      order_name: SOL_AVAX_1440T_LONG
+      order_type: pairs_init_exec_1
+    558:
+      client_id: 4
+      id: 558
+      order_name: SOL_AVAX_1440T_SHORT
+      order_type: pairs_init_exec_1
+    559:
+      client_id: 4
+      id: 559
+      order_name: SOL_LINK_5T_LONG
+      order_type: pairs_init_exec_1
+    560:
+      client_id: 4
+      id: 560
+      order_name: SOL_LINK_5T_SHORT
+      order_type: pairs_init_exec_1
+    561:
+      client_id: 4
+      id: 561
+      order_name: SOL_LINK_15T_LONG
+      order_type: pairs_init_exec_1
+    562:
+      client_id: 4
+      id: 562
+      order_name: SOL_LINK_15T_SHORT
+      order_type: pairs_init_exec_1
+    563:
+      client_id: 4
+      id: 563
+      order_name: SOL_LINK_30T_LONG
+      order_type: pairs_init_exec_1
+    564:
+      client_id: 4
+      id: 564
+      order_name: SOL_LINK_30T_SHORT
+      order_type: pairs_init_exec_1
+    565:
+      client_id: 4
+      id: 565
+      order_name: SOL_LINK_60T_LONG
+      order_type: pairs_init_exec_1
+    566:
+      client_id: 4
+      id: 566
+      order_name: SOL_LINK_60T_SHORT
+      order_type: pairs_init_exec_1
+    567:
+      client_id: 4
+      id: 567
+      order_name: SOL_LINK_120T_LONG
+      order_type: pairs_init_exec_1
+    568:
+      client_id: 4
+      id: 568
+      order_name: SOL_LINK_120T_SHORT
+      order_type: pairs_init_exec_1
+    569:
+      client_id: 4
+      id: 569
+      order_name: SOL_LINK_240T_LONG
+      order_type: pairs_init_exec_1
+    570:
+      client_id: 4
+      id: 570
+      order_name: SOL_LINK_240T_SHORT
+      order_type: pairs_init_exec_1
+    571:
+      client_id: 4
+      id: 571
+      order_name: SOL_LINK_480T_LONG
+      order_type: pairs_init_exec_1
+    572:
+      client_id: 4
+      id: 572
+      order_name: SOL_LINK_480T_SHORT
+      order_type: pairs_init_exec_1
+    573:
+      client_id: 4
+      id: 573
+      order_name: SOL_LINK_720T_LONG
+      order_type: pairs_init_exec_1
+    574:
+      client_id: 4
+      id: 574
+      order_name: SOL_LINK_720T_SHORT
+      order_type: pairs_init_exec_1
+    575:
+      client_id: 4
+      id: 575
+      order_name: SOL_LINK_1440T_LONG
+      order_type: pairs_init_exec_1
+    576:
+      client_id: 4
+      id: 576
+      order_name: SOL_LINK_1440T_SHORT
+      order_type: pairs_init_exec_1
+    577:
+      client_id: 4
+      id: 577
+      order_name: SOL_XRP_5T_LONG
+      order_type: pairs_init_exec_1
+    578:
+      client_id: 4
+      id: 578
+      order_name: SOL_XRP_5T_SHORT
+      order_type: pairs_init_exec_1
+    579:
+      client_id: 4
+      id: 579
+      order_name: SOL_XRP_15T_LONG
+      order_type: pairs_init_exec_1
+    580:
+      client_id: 4
+      id: 580
+      order_name: SOL_XRP_15T_SHORT
+      order_type: pairs_init_exec_1
+    581:
+      client_id: 4
+      id: 581
+      order_name: SOL_XRP_30T_LONG
+      order_type: pairs_init_exec_1
+    582:
+      client_id: 4
+      id: 582
+      order_name: SOL_XRP_30T_SHORT
+      order_type: pairs_init_exec_1
+    583:
+      client_id: 4
+      id: 583
+      order_name: SOL_XRP_60T_LONG
+      order_type: pairs_init_exec_1
+    584:
+      client_id: 4
+      id: 584
+      order_name: SOL_XRP_60T_SHORT
+      order_type: pairs_init_exec_1
+    585:
+      client_id: 4
+      id: 585
+      order_name: SOL_XRP_120T_LONG
+      order_type: pairs_init_exec_1
+    586:
+      client_id: 4
+      id: 586
+      order_name: SOL_XRP_120T_SHORT
+      order_type: pairs_init_exec_1
+    587:
+      client_id: 4
+      id: 587
+      order_name: SOL_XRP_240T_LONG
+      order_type: pairs_init_exec_1
+    588:
+      client_id: 4
+      id: 588
+      order_name: SOL_XRP_240T_SHORT
+      order_type: pairs_init_exec_1
+    589:
+      client_id: 4
+      id: 589
+      order_name: SOL_XRP_480T_LONG
+      order_type: pairs_init_exec_1
+    590:
+      client_id: 4
+      id: 590
+      order_name: SOL_XRP_480T_SHORT
+      order_type: pairs_init_exec_1
+    591:
+      client_id: 4
+      id: 591
+      order_name: SOL_XRP_720T_LONG
+      order_type: pairs_init_exec_1
+    592:
+      client_id: 4
+      id: 592
+      order_name: SOL_XRP_720T_SHORT
+      order_type: pairs_init_exec_1
+    593:
+      client_id: 4
+      id: 593
+      order_name: SOL_XRP_1440T_LONG
+      order_type: pairs_init_exec_1
+    594:
+      client_id: 4
+      id: 594
+      order_name: SOL_XRP_1440T_SHORT
+      order_type: pairs_init_exec_1
+    595:
+      client_id: 4
+      id: 595
+      order_name: SOL_ADA_5T_LONG
+      order_type: pairs_init_exec_1
+    596:
+      client_id: 4
+      id: 596
+      order_name: SOL_ADA_5T_SHORT
+      order_type: pairs_init_exec_1
+    597:
+      client_id: 4
+      id: 597
+      order_name: SOL_ADA_15T_LONG
+      order_type: pairs_init_exec_1
+    598:
+      client_id: 4
+      id: 598
+      order_name: SOL_ADA_15T_SHORT
+      order_type: pairs_init_exec_1
+    599:
+      client_id: 4
+      id: 599
+      order_name: SOL_ADA_30T_LONG
+      order_type: pairs_init_exec_1
+    600:
+      client_id: 4
+      id: 600
+      order_name: SOL_ADA_30T_SHORT
+      order_type: pairs_init_exec_1
+    601:
+      client_id: 4
+      id: 601
+      order_name: SOL_ADA_60T_LONG
+      order_type: pairs_init_exec_1
+    602:
+      client_id: 4
+      id: 602
+      order_name: SOL_ADA_60T_SHORT
+      order_type: pairs_init_exec_1
+    603:
+      client_id: 4
+      id: 603
+      order_name: SOL_ADA_120T_LONG
+      order_type: pairs_init_exec_1
+    604:
+      client_id: 4
+      id: 604
+      order_name: SOL_ADA_120T_SHORT
+      order_type: pairs_init_exec_1
+    605:
+      client_id: 4
+      id: 605
+      order_name: SOL_ADA_240T_LONG
+      order_type: pairs_init_exec_1
+    606:
+      client_id: 4
+      id: 606
+      order_name: SOL_ADA_240T_SHORT
+      order_type: pairs_init_exec_1
+    607:
+      client_id: 4
+      id: 607
+      order_name: SOL_ADA_480T_LONG
+      order_type: pairs_init_exec_1
+    608:
+      client_id: 4
+      id: 608
+      order_name: SOL_ADA_480T_SHORT
+      order_type: pairs_init_exec_1
+    609:
+      client_id: 4
+      id: 609
+      order_name: SOL_ADA_720T_LONG
+      order_type: pairs_init_exec_1
+    610:
+      client_id: 4
+      id: 610
+      order_name: SOL_ADA_720T_SHORT
+      order_type: pairs_init_exec_1
+    611:
+      client_id: 4
+      id: 611
+      order_name: SOL_ADA_1440T_LONG
+      order_type: pairs_init_exec_1
+    612:
+      client_id: 4
+      id: 612
+      order_name: SOL_ADA_1440T_SHORT
+      order_type: pairs_init_exec_1
+    613:
+      client_id: 4
+      id: 613
+      order_name: SOL_DOGE_5T_LONG
+      order_type: pairs_init_exec_1
+    614:
+      client_id: 4
+      id: 614
+      order_name: SOL_DOGE_5T_SHORT
+      order_type: pairs_init_exec_1
+    615:
+      client_id: 4
+      id: 615
+      order_name: SOL_DOGE_15T_LONG
+      order_type: pairs_init_exec_1
+    616:
+      client_id: 4
+      id: 616
+      order_name: SOL_DOGE_15T_SHORT
+      order_type: pairs_init_exec_1
+    617:
+      client_id: 4
+      id: 617
+      order_name: SOL_DOGE_30T_LONG
+      order_type: pairs_init_exec_1
+    618:
+      client_id: 4
+      id: 618
+      order_name: SOL_DOGE_30T_SHORT
+      order_type: pairs_init_exec_1
+    619:
+      client_id: 4
+      id: 619
+      order_name: SOL_DOGE_60T_LONG
+      order_type: pairs_init_exec_1
+    620:
+      client_id: 4
+      id: 620
+      order_name: SOL_DOGE_60T_SHORT
+      order_type: pairs_init_exec_1
+    621:
+      client_id: 4
+      id: 621
+      order_name: SOL_DOGE_120T_LONG
+      order_type: pairs_init_exec_1
+    622:
+      client_id: 4
+      id: 622
+      order_name: SOL_DOGE_120T_SHORT
+      order_type: pairs_init_exec_1
+    623:
+      client_id: 4
+      id: 623
+      order_name: SOL_DOGE_240T_LONG
+      order_type: pairs_init_exec_1
+    624:
+      client_id: 4
+      id: 624
+      order_name: SOL_DOGE_240T_SHORT
+      order_type: pairs_init_exec_1
+    625:
+      client_id: 4
+      id: 625
+      order_name: SOL_DOGE_480T_LONG
+      order_type: pairs_init_exec_1
+    626:
+      client_id: 4
+      id: 626
+      order_name: SOL_DOGE_480T_SHORT
+      order_type: pairs_init_exec_1
+    627:
+      client_id: 4
+      id: 627
+      order_name: SOL_DOGE_720T_LONG
+      order_type: pairs_init_exec_1
+    628:
+      client_id: 4
+      id: 628
+      order_name: SOL_DOGE_720T_SHORT
+      order_type: pairs_init_exec_1
+    629:
+      client_id: 4
+      id: 629
+      order_name: SOL_DOGE_1440T_LONG
+      order_type: pairs_init_exec_1
+    630:
+      client_id: 4
+      id: 630
+      order_name: SOL_DOGE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    631:
+      client_id: 4
+      id: 631
+      order_name: AVAX_LINK_5T_LONG
+      order_type: pairs_init_exec_1
+    632:
+      client_id: 4
+      id: 632
+      order_name: AVAX_LINK_5T_SHORT
+      order_type: pairs_init_exec_1
+    633:
+      client_id: 4
+      id: 633
+      order_name: AVAX_LINK_15T_LONG
+      order_type: pairs_init_exec_1
+    634:
+      client_id: 4
+      id: 634
+      order_name: AVAX_LINK_15T_SHORT
+      order_type: pairs_init_exec_1
+    635:
+      client_id: 4
+      id: 635
+      order_name: AVAX_LINK_30T_LONG
+      order_type: pairs_init_exec_1
+    636:
+      client_id: 4
+      id: 636
+      order_name: AVAX_LINK_30T_SHORT
+      order_type: pairs_init_exec_1
+    637:
+      client_id: 4
+      id: 637
+      order_name: AVAX_LINK_60T_LONG
+      order_type: pairs_init_exec_1
+    638:
+      client_id: 4
+      id: 638
+      order_name: AVAX_LINK_60T_SHORT
+      order_type: pairs_init_exec_1
+    639:
+      client_id: 4
+      id: 639
+      order_name: AVAX_LINK_120T_LONG
+      order_type: pairs_init_exec_1
+    640:
+      client_id: 4
+      id: 640
+      order_name: AVAX_LINK_120T_SHORT
+      order_type: pairs_init_exec_1
+    641:
+      client_id: 4
+      id: 641
+      order_name: AVAX_LINK_240T_LONG
+      order_type: pairs_init_exec_1
+    642:
+      client_id: 4
+      id: 642
+      order_name: AVAX_LINK_240T_SHORT
+      order_type: pairs_init_exec_1
+    643:
+      client_id: 4
+      id: 643
+      order_name: AVAX_LINK_480T_LONG
+      order_type: pairs_init_exec_1
+    644:
+      client_id: 4
+      id: 644
+      order_name: AVAX_LINK_480T_SHORT
+      order_type: pairs_init_exec_1
+    645:
+      client_id: 4
+      id: 645
+      order_name: AVAX_LINK_720T_LONG
+      order_type: pairs_init_exec_1
+    646:
+      client_id: 4
+      id: 646
+      order_name: AVAX_LINK_720T_SHORT
+      order_type: pairs_init_exec_1
+    647:
+      client_id: 4
+      id: 647
+      order_name: AVAX_LINK_1440T_LONG
+      order_type: pairs_init_exec_1
+    648:
+      client_id: 4
+      id: 648
+      order_name: AVAX_LINK_1440T_SHORT
+      order_type: pairs_init_exec_1
+    649:
+      client_id: 4
+      id: 649
+      order_name: AVAX_XRP_5T_LONG
+      order_type: pairs_init_exec_1
+    650:
+      client_id: 4
+      id: 650
+      order_name: AVAX_XRP_5T_SHORT
+      order_type: pairs_init_exec_1
+    651:
+      client_id: 4
+      id: 651
+      order_name: AVAX_XRP_15T_LONG
+      order_type: pairs_init_exec_1
+    652:
+      client_id: 4
+      id: 652
+      order_name: AVAX_XRP_15T_SHORT
+      order_type: pairs_init_exec_1
+    653:
+      client_id: 4
+      id: 653
+      order_name: AVAX_XRP_30T_LONG
+      order_type: pairs_init_exec_1
+    654:
+      client_id: 4
+      id: 654
+      order_name: AVAX_XRP_30T_SHORT
+      order_type: pairs_init_exec_1
+    655:
+      client_id: 4
+      id: 655
+      order_name: AVAX_XRP_60T_LONG
+      order_type: pairs_init_exec_1
+    656:
+      client_id: 4
+      id: 656
+      order_name: AVAX_XRP_60T_SHORT
+      order_type: pairs_init_exec_1
+    657:
+      client_id: 4
+      id: 657
+      order_name: AVAX_XRP_120T_LONG
+      order_type: pairs_init_exec_1
+    658:
+      client_id: 4
+      id: 658
+      order_name: AVAX_XRP_120T_SHORT
+      order_type: pairs_init_exec_1
+    659:
+      client_id: 4
+      id: 659
+      order_name: AVAX_XRP_240T_LONG
+      order_type: pairs_init_exec_1
+    660:
+      client_id: 4
+      id: 660
+      order_name: AVAX_XRP_240T_SHORT
+      order_type: pairs_init_exec_1
+    661:
+      client_id: 4
+      id: 661
+      order_name: AVAX_XRP_480T_LONG
+      order_type: pairs_init_exec_1
+    662:
+      client_id: 4
+      id: 662
+      order_name: AVAX_XRP_480T_SHORT
+      order_type: pairs_init_exec_1
+    663:
+      client_id: 4
+      id: 663
+      order_name: AVAX_XRP_720T_LONG
+      order_type: pairs_init_exec_1
+    664:
+      client_id: 4
+      id: 664
+      order_name: AVAX_XRP_720T_SHORT
+      order_type: pairs_init_exec_1
+    665:
+      client_id: 4
+      id: 665
+      order_name: AVAX_XRP_1440T_LONG
+      order_type: pairs_init_exec_1
+    666:
+      client_id: 4
+      id: 666
+      order_name: AVAX_XRP_1440T_SHORT
+      order_type: pairs_init_exec_1
+    667:
+      client_id: 4
+      id: 667
+      order_name: AVAX_ADA_5T_LONG
+      order_type: pairs_init_exec_1
+    668:
+      client_id: 4
+      id: 668
+      order_name: AVAX_ADA_5T_SHORT
+      order_type: pairs_init_exec_1
+    669:
+      client_id: 4
+      id: 669
+      order_name: AVAX_ADA_15T_LONG
+      order_type: pairs_init_exec_1
+    670:
+      client_id: 4
+      id: 670
+      order_name: AVAX_ADA_15T_SHORT
+      order_type: pairs_init_exec_1
+    671:
+      client_id: 4
+      id: 671
+      order_name: AVAX_ADA_30T_LONG
+      order_type: pairs_init_exec_1
+    672:
+      client_id: 4
+      id: 672
+      order_name: AVAX_ADA_30T_SHORT
+      order_type: pairs_init_exec_1
+    673:
+      client_id: 4
+      id: 673
+      order_name: AVAX_ADA_60T_LONG
+      order_type: pairs_init_exec_1
+    674:
+      client_id: 4
+      id: 674
+      order_name: AVAX_ADA_60T_SHORT
+      order_type: pairs_init_exec_1
+    675:
+      client_id: 4
+      id: 675
+      order_name: AVAX_ADA_120T_LONG
+      order_type: pairs_init_exec_1
+    676:
+      client_id: 4
+      id: 676
+      order_name: AVAX_ADA_120T_SHORT
+      order_type: pairs_init_exec_1
+    677:
+      client_id: 4
+      id: 677
+      order_name: AVAX_ADA_240T_LONG
+      order_type: pairs_init_exec_1
+    678:
+      client_id: 4
+      id: 678
+      order_name: AVAX_ADA_240T_SHORT
+      order_type: pairs_init_exec_1
+    679:
+      client_id: 4
+      id: 679
+      order_name: AVAX_ADA_480T_LONG
+      order_type: pairs_init_exec_1
+    680:
+      client_id: 4
+      id: 680
+      order_name: AVAX_ADA_480T_SHORT
+      order_type: pairs_init_exec_1
+    681:
+      client_id: 4
+      id: 681
+      order_name: AVAX_ADA_720T_LONG
+      order_type: pairs_init_exec_1
+    682:
+      client_id: 4
+      id: 682
+      order_name: AVAX_ADA_720T_SHORT
+      order_type: pairs_init_exec_1
+    683:
+      client_id: 4
+      id: 683
+      order_name: AVAX_ADA_1440T_LONG
+      order_type: pairs_init_exec_1
+    684:
+      client_id: 4
+      id: 684
+      order_name: AVAX_ADA_1440T_SHORT
+      order_type: pairs_init_exec_1
+    685:
+      client_id: 4
+      id: 685
+      order_name: AVAX_DOGE_5T_LONG
+      order_type: pairs_init_exec_1
+    686:
+      client_id: 4
+      id: 686
+      order_name: AVAX_DOGE_5T_SHORT
+      order_type: pairs_init_exec_1
+    687:
+      client_id: 4
+      id: 687
+      order_name: AVAX_DOGE_15T_LONG
+      order_type: pairs_init_exec_1
+    688:
+      client_id: 4
+      id: 688
+      order_name: AVAX_DOGE_15T_SHORT
+      order_type: pairs_init_exec_1
+    689:
+      client_id: 4
+      id: 689
+      order_name: AVAX_DOGE_30T_LONG
+      order_type: pairs_init_exec_1
+    690:
+      client_id: 4
+      id: 690
+      order_name: AVAX_DOGE_30T_SHORT
+      order_type: pairs_init_exec_1
+    691:
+      client_id: 4
+      id: 691
+      order_name: AVAX_DOGE_60T_LONG
+      order_type: pairs_init_exec_1
+    692:
+      client_id: 4
+      id: 692
+      order_name: AVAX_DOGE_60T_SHORT
+      order_type: pairs_init_exec_1
+    693:
+      client_id: 4
+      id: 693
+      order_name: AVAX_DOGE_120T_LONG
+      order_type: pairs_init_exec_1
+    694:
+      client_id: 4
+      id: 694
+      order_name: AVAX_DOGE_120T_SHORT
+      order_type: pairs_init_exec_1
+    695:
+      client_id: 4
+      id: 695
+      order_name: AVAX_DOGE_240T_LONG
+      order_type: pairs_init_exec_1
+    696:
+      client_id: 4
+      id: 696
+      order_name: AVAX_DOGE_240T_SHORT
+      order_type: pairs_init_exec_1
+    697:
+      client_id: 4
+      id: 697
+      order_name: AVAX_DOGE_480T_LONG
+      order_type: pairs_init_exec_1
+    698:
+      client_id: 4
+      id: 698
+      order_name: AVAX_DOGE_480T_SHORT
+      order_type: pairs_init_exec_1
+    699:
+      client_id: 4
+      id: 699
+      order_name: AVAX_DOGE_720T_LONG
+      order_type: pairs_init_exec_1
+    700:
+      client_id: 4
+      id: 700
+      order_name: AVAX_DOGE_720T_SHORT
+      order_type: pairs_init_exec_1
+    701:
+      client_id: 4
+      id: 701
+      order_name: AVAX_DOGE_1440T_LONG
+      order_type: pairs_init_exec_1
+    702:
+      client_id: 4
+      id: 702
+      order_name: AVAX_DOGE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    703:
+      client_id: 4
+      id: 703
+      order_name: LINK_XRP_5T_LONG
+      order_type: pairs_init_exec_1
+    704:
+      client_id: 4
+      id: 704
+      order_name: LINK_XRP_5T_SHORT
+      order_type: pairs_init_exec_1
+    705:
+      client_id: 4
+      id: 705
+      order_name: LINK_XRP_15T_LONG
+      order_type: pairs_init_exec_1
+    706:
+      client_id: 4
+      id: 706
+      order_name: LINK_XRP_15T_SHORT
+      order_type: pairs_init_exec_1
+    707:
+      client_id: 4
+      id: 707
+      order_name: LINK_XRP_30T_LONG
+      order_type: pairs_init_exec_1
+    708:
+      client_id: 4
+      id: 708
+      order_name: LINK_XRP_30T_SHORT
+      order_type: pairs_init_exec_1
+    709:
+      client_id: 4
+      id: 709
+      order_name: LINK_XRP_60T_LONG
+      order_type: pairs_init_exec_1
+    710:
+      client_id: 4
+      id: 710
+      order_name: LINK_XRP_60T_SHORT
+      order_type: pairs_init_exec_1
+    711:
+      client_id: 4
+      id: 711
+      order_name: LINK_XRP_120T_LONG
+      order_type: pairs_init_exec_1
+    712:
+      client_id: 4
+      id: 712
+      order_name: LINK_XRP_120T_SHORT
+      order_type: pairs_init_exec_1
+    713:
+      client_id: 4
+      id: 713
+      order_name: LINK_XRP_240T_LONG
+      order_type: pairs_init_exec_1
+    714:
+      client_id: 4
+      id: 714
+      order_name: LINK_XRP_240T_SHORT
+      order_type: pairs_init_exec_1
+    715:
+      client_id: 4
+      id: 715
+      order_name: LINK_XRP_480T_LONG
+      order_type: pairs_init_exec_1
+    716:
+      client_id: 4
+      id: 716
+      order_name: LINK_XRP_480T_SHORT
+      order_type: pairs_init_exec_1
+    717:
+      client_id: 4
+      id: 717
+      order_name: LINK_XRP_720T_LONG
+      order_type: pairs_init_exec_1
+    718:
+      client_id: 4
+      id: 718
+      order_name: LINK_XRP_720T_SHORT
+      order_type: pairs_init_exec_1
+    719:
+      client_id: 4
+      id: 719
+      order_name: LINK_XRP_1440T_LONG
+      order_type: pairs_init_exec_1
+    720:
+      client_id: 4
+      id: 720
+      order_name: LINK_XRP_1440T_SHORT
+      order_type: pairs_init_exec_1
+    721:
+      client_id: 4
+      id: 721
+      order_name: LINK_ADA_5T_LONG
+      order_type: pairs_init_exec_1
+    722:
+      client_id: 4
+      id: 722
+      order_name: LINK_ADA_5T_SHORT
+      order_type: pairs_init_exec_1
+    723:
+      client_id: 4
+      id: 723
+      order_name: LINK_ADA_15T_LONG
+      order_type: pairs_init_exec_1
+    724:
+      client_id: 4
+      id: 724
+      order_name: LINK_ADA_15T_SHORT
+      order_type: pairs_init_exec_1
+    725:
+      client_id: 4
+      id: 725
+      order_name: LINK_ADA_30T_LONG
+      order_type: pairs_init_exec_1
+    726:
+      client_id: 4
+      id: 726
+      order_name: LINK_ADA_30T_SHORT
+      order_type: pairs_init_exec_1
+    727:
+      client_id: 4
+      id: 727
+      order_name: LINK_ADA_60T_LONG
+      order_type: pairs_init_exec_1
+    728:
+      client_id: 4
+      id: 728
+      order_name: LINK_ADA_60T_SHORT
+      order_type: pairs_init_exec_1
+    729:
+      client_id: 4
+      id: 729
+      order_name: LINK_ADA_120T_LONG
+      order_type: pairs_init_exec_1
+    730:
+      client_id: 4
+      id: 730
+      order_name: LINK_ADA_120T_SHORT
+      order_type: pairs_init_exec_1
+    731:
+      client_id: 4
+      id: 731
+      order_name: LINK_ADA_240T_LONG
+      order_type: pairs_init_exec_1
+    732:
+      client_id: 4
+      id: 732
+      order_name: LINK_ADA_240T_SHORT
+      order_type: pairs_init_exec_1
+    733:
+      client_id: 4
+      id: 733
+      order_name: LINK_ADA_480T_LONG
+      order_type: pairs_init_exec_1
+    734:
+      client_id: 4
+      id: 734
+      order_name: LINK_ADA_480T_SHORT
+      order_type: pairs_init_exec_1
+    735:
+      client_id: 4
+      id: 735
+      order_name: LINK_ADA_720T_LONG
+      order_type: pairs_init_exec_1
+    736:
+      client_id: 4
+      id: 736
+      order_name: LINK_ADA_720T_SHORT
+      order_type: pairs_init_exec_1
+    737:
+      client_id: 4
+      id: 737
+      order_name: LINK_ADA_1440T_LONG
+      order_type: pairs_init_exec_1
+    738:
+      client_id: 4
+      id: 738
+      order_name: LINK_ADA_1440T_SHORT
+      order_type: pairs_init_exec_1
+    739:
+      client_id: 4
+      id: 739
+      order_name: LINK_DOGE_5T_LONG
+      order_type: pairs_init_exec_1
+    740:
+      client_id: 4
+      id: 740
+      order_name: LINK_DOGE_5T_SHORT
+      order_type: pairs_init_exec_1
+    741:
+      client_id: 4
+      id: 741
+      order_name: LINK_DOGE_15T_LONG
+      order_type: pairs_init_exec_1
+    742:
+      client_id: 4
+      id: 742
+      order_name: LINK_DOGE_15T_SHORT
+      order_type: pairs_init_exec_1
+    743:
+      client_id: 4
+      id: 743
+      order_name: LINK_DOGE_30T_LONG
+      order_type: pairs_init_exec_1
+    744:
+      client_id: 4
+      id: 744
+      order_name: LINK_DOGE_30T_SHORT
+      order_type: pairs_init_exec_1
+    745:
+      client_id: 4
+      id: 745
+      order_name: LINK_DOGE_60T_LONG
+      order_type: pairs_init_exec_1
+    746:
+      client_id: 4
+      id: 746
+      order_name: LINK_DOGE_60T_SHORT
+      order_type: pairs_init_exec_1
+    747:
+      client_id: 4
+      id: 747
+      order_name: LINK_DOGE_120T_LONG
+      order_type: pairs_init_exec_1
+    748:
+      client_id: 4
+      id: 748
+      order_name: LINK_DOGE_120T_SHORT
+      order_type: pairs_init_exec_1
+    749:
+      client_id: 4
+      id: 749
+      order_name: LINK_DOGE_240T_LONG
+      order_type: pairs_init_exec_1
+    750:
+      client_id: 4
+      id: 750
+      order_name: LINK_DOGE_240T_SHORT
+      order_type: pairs_init_exec_1
+    751:
+      client_id: 4
+      id: 751
+      order_name: LINK_DOGE_480T_LONG
+      order_type: pairs_init_exec_1
+    752:
+      client_id: 4
+      id: 752
+      order_name: LINK_DOGE_480T_SHORT
+      order_type: pairs_init_exec_1
+    753:
+      client_id: 4
+      id: 753
+      order_name: LINK_DOGE_720T_LONG
+      order_type: pairs_init_exec_1
+    754:
+      client_id: 4
+      id: 754
+      order_name: LINK_DOGE_720T_SHORT
+      order_type: pairs_init_exec_1
+    755:
+      client_id: 4
+      id: 755
+      order_name: LINK_DOGE_1440T_LONG
+      order_type: pairs_init_exec_1
+    756:
+      client_id: 4
+      id: 756
+      order_name: LINK_DOGE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    757:
+      client_id: 4
+      id: 757
+      order_name: XRP_ADA_5T_LONG
+      order_type: pairs_init_exec_1
+    758:
+      client_id: 4
+      id: 758
+      order_name: XRP_ADA_5T_SHORT
+      order_type: pairs_init_exec_1
+    759:
+      client_id: 4
+      id: 759
+      order_name: XRP_ADA_15T_LONG
+      order_type: pairs_init_exec_1
+    760:
+      client_id: 4
+      id: 760
+      order_name: XRP_ADA_15T_SHORT
+      order_type: pairs_init_exec_1
+    761:
+      client_id: 4
+      id: 761
+      order_name: XRP_ADA_30T_LONG
+      order_type: pairs_init_exec_1
+    762:
+      client_id: 4
+      id: 762
+      order_name: XRP_ADA_30T_SHORT
+      order_type: pairs_init_exec_1
+    763:
+      client_id: 4
+      id: 763
+      order_name: XRP_ADA_60T_LONG
+      order_type: pairs_init_exec_1
+    764:
+      client_id: 4
+      id: 764
+      order_name: XRP_ADA_60T_SHORT
+      order_type: pairs_init_exec_1
+    765:
+      client_id: 4
+      id: 765
+      order_name: XRP_ADA_120T_LONG
+      order_type: pairs_init_exec_1
+    766:
+      client_id: 4
+      id: 766
+      order_name: XRP_ADA_120T_SHORT
+      order_type: pairs_init_exec_1
+    767:
+      client_id: 4
+      id: 767
+      order_name: XRP_ADA_240T_LONG
+      order_type: pairs_init_exec_1
+    768:
+      client_id: 4
+      id: 768
+      order_name: XRP_ADA_240T_SHORT
+      order_type: pairs_init_exec_1
+    769:
+      client_id: 4
+      id: 769
+      order_name: XRP_ADA_480T_LONG
+      order_type: pairs_init_exec_1
+    770:
+      client_id: 4
+      id: 770
+      order_name: XRP_ADA_480T_SHORT
+      order_type: pairs_init_exec_1
+    771:
+      client_id: 4
+      id: 771
+      order_name: XRP_ADA_720T_LONG
+      order_type: pairs_init_exec_1
+    772:
+      client_id: 4
+      id: 772
+      order_name: XRP_ADA_720T_SHORT
+      order_type: pairs_init_exec_1
+    773:
+      client_id: 4
+      id: 773
+      order_name: XRP_ADA_1440T_LONG
+      order_type: pairs_init_exec_1
+    774:
+      client_id: 4
+      id: 774
+      order_name: XRP_ADA_1440T_SHORT
+      order_type: pairs_init_exec_1
+    775:
+      client_id: 4
+      id: 775
+      order_name: XRP_DOGE_5T_LONG
+      order_type: pairs_init_exec_1
+    776:
+      client_id: 4
+      id: 776
+      order_name: XRP_DOGE_5T_SHORT
+      order_type: pairs_init_exec_1
+    777:
+      client_id: 4
+      id: 777
+      order_name: XRP_DOGE_15T_LONG
+      order_type: pairs_init_exec_1
+    778:
+      client_id: 4
+      id: 778
+      order_name: XRP_DOGE_15T_SHORT
+      order_type: pairs_init_exec_1
+    779:
+      client_id: 4
+      id: 779
+      order_name: XRP_DOGE_30T_LONG
+      order_type: pairs_init_exec_1
+    780:
+      client_id: 4
+      id: 780
+      order_name: XRP_DOGE_30T_SHORT
+      order_type: pairs_init_exec_1
+    781:
+      client_id: 4
+      id: 781
+      order_name: XRP_DOGE_60T_LONG
+      order_type: pairs_init_exec_1
+    782:
+      client_id: 4
+      id: 782
+      order_name: XRP_DOGE_60T_SHORT
+      order_type: pairs_init_exec_1
+    783:
+      client_id: 4
+      id: 783
+      order_name: XRP_DOGE_120T_LONG
+      order_type: pairs_init_exec_1
+    784:
+      client_id: 4
+      id: 784
+      order_name: XRP_DOGE_120T_SHORT
+      order_type: pairs_init_exec_1
+    785:
+      client_id: 4
+      id: 785
+      order_name: XRP_DOGE_240T_LONG
+      order_type: pairs_init_exec_1
+    786:
+      client_id: 4
+      id: 786
+      order_name: XRP_DOGE_240T_SHORT
+      order_type: pairs_init_exec_1
+    787:
+      client_id: 4
+      id: 787
+      order_name: XRP_DOGE_480T_LONG
+      order_type: pairs_init_exec_1
+    788:
+      client_id: 4
+      id: 788
+      order_name: XRP_DOGE_480T_SHORT
+      order_type: pairs_init_exec_1
+    789:
+      client_id: 4
+      id: 789
+      order_name: XRP_DOGE_720T_LONG
+      order_type: pairs_init_exec_1
+    790:
+      client_id: 4
+      id: 790
+      order_name: XRP_DOGE_720T_SHORT
+      order_type: pairs_init_exec_1
+    791:
+      client_id: 4
+      id: 791
+      order_name: XRP_DOGE_1440T_LONG
+      order_type: pairs_init_exec_1
+    792:
+      client_id: 4
+      id: 792
+      order_name: XRP_DOGE_1440T_SHORT
+      order_type: pairs_init_exec_1
+    793:
+      client_id: 4
+      id: 793
+      order_name: ADA_DOGE_5T_LONG
+      order_type: pairs_init_exec_1
+    794:
+      client_id: 4
+      id: 794
+      order_name: ADA_DOGE_5T_SHORT
+      order_type: pairs_init_exec_1
+    795:
+      client_id: 4
+      id: 795
+      order_name: ADA_DOGE_15T_LONG
+      order_type: pairs_init_exec_1
+    796:
+      client_id: 4
+      id: 796
+      order_name: ADA_DOGE_15T_SHORT
+      order_type: pairs_init_exec_1
+    797:
+      client_id: 4
+      id: 797
+      order_name: ADA_DOGE_30T_LONG
+      order_type: pairs_init_exec_1
+    798:
+      client_id: 4
+      id: 798
+      order_name: ADA_DOGE_30T_SHORT
+      order_type: pairs_init_exec_1
+    799:
+      client_id: 4
+      id: 799
+      order_name: ADA_DOGE_60T_LONG
+      order_type: pairs_init_exec_1
+    800:
+      client_id: 4
+      id: 800
+      order_name: ADA_DOGE_60T_SHORT
+      order_type: pairs_init_exec_1
+    801:
+      client_id: 4
+      id: 801
+      order_name: ADA_DOGE_120T_LONG
+      order_type: pairs_init_exec_1
+    802:
+      client_id: 4
+      id: 802
+      order_name: ADA_DOGE_120T_SHORT
+      order_type: pairs_init_exec_1
+    803:
+      client_id: 4
+      id: 803
+      order_name: ADA_DOGE_240T_LONG
+      order_type: pairs_init_exec_1
+    804:
+      client_id: 4
+      id: 804
+      order_name: ADA_DOGE_240T_SHORT
+      order_type: pairs_init_exec_1
+    805:
+      client_id: 4
+      id: 805
+      order_name: ADA_DOGE_480T_LONG
+      order_type: pairs_init_exec_1
+    806:
+      client_id: 4
+      id: 806
+      order_name: ADA_DOGE_480T_SHORT
+      order_type: pairs_init_exec_1
+    807:
+      client_id: 4
+      id: 807
+      order_name: ADA_DOGE_720T_LONG
+      order_type: pairs_init_exec_1
+    808:
+      client_id: 4
+      id: 808
+      order_name: ADA_DOGE_720T_SHORT
+      order_type: pairs_init_exec_1
+    809:
+      client_id: 4
+      id: 809
+      order_name: ADA_DOGE_1440T_LONG
+      order_type: pairs_init_exec_1
+    810:
+      client_id: 4
+      id: 810
+      order_name: ADA_DOGE_1440T_SHORT
+      order_type: pairs_init_exec_1
+      
+    811:
+      client_id: 4
+      id: 811
+      order_name: BTC_ETH_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    812:
+      client_id: 4
+      id: 812
+      order_name: BTC_ETH_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    813:
+      client_id: 4
+      id: 813
+      order_name: BTC_BNB_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    814:
+      client_id: 4
+      id: 814
+      order_name: BTC_BNB_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    815:
+      client_id: 4
+      id: 815
+      order_name: BTC_AAVE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    816:
+      client_id: 4
+      id: 816
+      order_name: BTC_AAVE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    817:
+      client_id: 4
+      id: 817
+      order_name: BTC_SOL_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    818:
+      client_id: 4
+      id: 818
+      order_name: BTC_SOL_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    819:
+      client_id: 4
+      id: 819
+      order_name: BTC_AVAX_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    820:
+      client_id: 4
+      id: 820
+      order_name: BTC_AVAX_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    821:
+      client_id: 4
+      id: 821
+      order_name: BTC_LINK_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    822:
+      client_id: 4
+      id: 822
+      order_name: BTC_LINK_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    823:
+      client_id: 4
+      id: 823
+      order_name: BTC_XRP_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    824:
+      client_id: 4
+      id: 824
+      order_name: BTC_XRP_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    825:
+      client_id: 4
+      id: 825
+      order_name: BTC_ADA_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    826:
+      client_id: 4
+      id: 826
+      order_name: BTC_ADA_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    827:
+      client_id: 4
+      id: 827
+      order_name: BTC_DOGE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    828:
+      client_id: 4
+      id: 828
+      order_name: BTC_DOGE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    829:
+      client_id: 4
+      id: 829
+      order_name: ETH_BNB_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    830:
+      client_id: 4
+      id: 830
+      order_name: ETH_BNB_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    831:
+      client_id: 4
+      id: 831
+      order_name: ETH_AAVE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    832:
+      client_id: 4
+      id: 832
+      order_name: ETH_AAVE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    833:
+      client_id: 4
+      id: 833
+      order_name: ETH_SOL_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    834:
+      client_id: 4
+      id: 834
+      order_name: ETH_SOL_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    835:
+      client_id: 4
+      id: 835
+      order_name: ETH_AVAX_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    836:
+      client_id: 4
+      id: 836
+      order_name: ETH_AVAX_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    837:
+      client_id: 4
+      id: 837
+      order_name: ETH_LINK_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    838:
+      client_id: 4
+      id: 838
+      order_name: ETH_LINK_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    839:
+      client_id: 4
+      id: 839
+      order_name: ETH_XRP_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    840:
+      client_id: 4
+      id: 840
+      order_name: ETH_XRP_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    841:
+      client_id: 4
+      id: 841
+      order_name: ETH_ADA_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    842:
+      client_id: 4
+      id: 842
+      order_name: ETH_ADA_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    843:
+      client_id: 4
+      id: 843
+      order_name: ETH_DOGE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    844:
+      client_id: 4
+      id: 844
+      order_name: ETH_DOGE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    845:
+      client_id: 4
+      id: 845
+      order_name: BNB_AAVE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    846:
+      client_id: 4
+      id: 846
+      order_name: BNB_AAVE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    847:
+      client_id: 4
+      id: 847
+      order_name: BNB_SOL_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    848:
+      client_id: 4
+      id: 848
+      order_name: BNB_SOL_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    849:
+      client_id: 4
+      id: 849
+      order_name: BNB_AVAX_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    850:
+      client_id: 4
+      id: 850
+      order_name: BNB_AVAX_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    851:
+      client_id: 4
+      id: 851
+      order_name: BNB_LINK_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    852:
+      client_id: 4
+      id: 852
+      order_name: BNB_LINK_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    853:
+      client_id: 4
+      id: 853
+      order_name: BNB_XRP_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    854:
+      client_id: 4
+      id: 854
+      order_name: BNB_XRP_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    855:
+      client_id: 4
+      id: 855
+      order_name: BNB_ADA_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    856:
+      client_id: 4
+      id: 856
+      order_name: BNB_ADA_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    857:
+      client_id: 4
+      id: 857
+      order_name: BNB_DOGE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    858:
+      client_id: 4
+      id: 858
+      order_name: BNB_DOGE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    859:
+      client_id: 4
+      id: 859
+      order_name: AAVE_SOL_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    860:
+      client_id: 4
+      id: 860
+      order_name: AAVE_SOL_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    861:
+      client_id: 4
+      id: 861
+      order_name: AAVE_AVAX_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    862:
+      client_id: 4
+      id: 862
+      order_name: AAVE_AVAX_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    863:
+      client_id: 4
+      id: 863
+      order_name: AAVE_LINK_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    864:
+      client_id: 4
+      id: 864
+      order_name: AAVE_LINK_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    865:
+      client_id: 4
+      id: 865
+      order_name: AAVE_XRP_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    866:
+      client_id: 4
+      id: 866
+      order_name: AAVE_XRP_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    867:
+      client_id: 4
+      id: 867
+      order_name: AAVE_ADA_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    868:
+      client_id: 4
+      id: 868
+      order_name: AAVE_ADA_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    869:
+      client_id: 4
+      id: 869
+      order_name: AAVE_DOGE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    870:
+      client_id: 4
+      id: 870
+      order_name: AAVE_DOGE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    871:
+      client_id: 4
+      id: 871
+      order_name: SOL_AVAX_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    872:
+      client_id: 4
+      id: 872
+      order_name: SOL_AVAX_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    873:
+      client_id: 4
+      id: 873
+      order_name: SOL_LINK_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    874:
+      client_id: 4
+      id: 874
+      order_name: SOL_LINK_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    875:
+      client_id: 4
+      id: 875
+      order_name: SOL_XRP_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    876:
+      client_id: 4
+      id: 876
+      order_name: SOL_XRP_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    877:
+      client_id: 4
+      id: 877
+      order_name: SOL_ADA_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    878:
+      client_id: 4
+      id: 878
+      order_name: SOL_ADA_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    879:
+      client_id: 4
+      id: 879
+      order_name: SOL_DOGE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    880:
+      client_id: 4
+      id: 880
+      order_name: SOL_DOGE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    881:
+      client_id: 4
+      id: 881
+      order_name: AVAX_LINK_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    882:
+      client_id: 4
+      id: 882
+      order_name: AVAX_LINK_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    883:
+      client_id: 4
+      id: 883
+      order_name: AVAX_XRP_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    884:
+      client_id: 4
+      id: 884
+      order_name: AVAX_XRP_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    885:
+      client_id: 4
+      id: 885
+      order_name: AVAX_ADA_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    886:
+      client_id: 4
+      id: 886
+      order_name: AVAX_ADA_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    887:
+      client_id: 4
+      id: 887
+      order_name: AVAX_DOGE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    888:
+      client_id: 4
+      id: 888
+      order_name: AVAX_DOGE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    889:
+      client_id: 4
+      id: 889
+      order_name: LINK_XRP_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    890:
+      client_id: 4
+      id: 890
+      order_name: LINK_XRP_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    891:
+      client_id: 4
+      id: 891
+      order_name: LINK_ADA_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    892:
+      client_id: 4
+      id: 892
+      order_name: LINK_ADA_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    893:
+      client_id: 4
+      id: 893
+      order_name: LINK_DOGE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    894:
+      client_id: 4
+      id: 894
+      order_name: LINK_DOGE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    895:
+      client_id: 4
+      id: 895
+      order_name: XRP_ADA_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    896:
+      client_id: 4
+      id: 896
+      order_name: XRP_ADA_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    897:
+      client_id: 4
+      id: 897
+      order_name: XRP_DOGE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    898:
+      client_id: 4
+      id: 898
+      order_name: XRP_DOGE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
+    899:
+      client_id: 4
+      id: 899
+      order_name: ADA_DOGE_5T_15T_30T_60T_RestartOrder
+      order_type: pairs_init_exec_1
+    900:
+      client_id: 4
+      id: 900
+      order_name: ADA_DOGE_120T_240T_480T_720T_1440T_RestartOrder
+      order_type: pairs_init_exec_1
