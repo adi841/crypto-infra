@@ -1,0 +1,54 @@
+{
+    "XOSA": {
+        "country_name": "JP",
+        "region": "AsiaOceania"
+    },
+    "XHFE": {
+        "country_name": "HK",
+        "region": "AsiaOceania"
+    },
+    "XEUX": {
+        "country_name": "DE",
+        "region": "Europe"
+    },
+    "XIOM": {
+        "country_name": "US",
+        "region": "NorthAmerica"
+    },
+    "XLIF": {
+        "country_name": "GB",
+        "region": "Europe"
+    },
+    "XPAR": {
+        "country_name": "FR",
+        "region": "Europe"
+    },
+    "XEOE": {
+        "country_name": "NL",
+        "region": "Europe"
+    },
+    "XNYM": {
+        "country_name": "US",
+        "region": "NorthAmerica"
+    },
+    "XIEU": {
+        "country_name": "GB",
+        "region": "Europe"
+    },
+    "XCBT": {
+        "country_name": "US",
+        "region": "NorthAmerica"
+    },
+    "XCMX": {
+        "country_name": "US",
+        "region": "NorthAmerica"
+    },
+    "XIUS": {
+        "country_name": "US",
+        "region": "NorthAmerica"
+    },
+    "XIMM": {
+        "country_name": "US",
+        "region": "NorthAmerica"
+    }
+}

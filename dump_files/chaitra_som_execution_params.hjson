@@ -1,0 +1,55 @@
+{
+    "mleg": {
+            "BTC-USDT.PERP_ETH-USDT.PERP_5T_BREAKOUT_LONG": {
+                "maxFillDifference": 0.01, # in percentage
+                "spreadPriceTarget": "MID",
+                "quoteStartDuration": 0,
+                "strategyId": "68147ae8f1781b79da919a15",
+                "max_show_size": 0.1, # 10% of the total size. While sending placing, this will be converted to qty.
+                "min_show_size": 0.01, # 1% of the total size. While sending placing, this will be converted to qty.
+                "timeLimit": 60, # in seconds
+                "twapConfigs": [
+                    {
+                        "relativeProgress": -100,
+                        "type": "CROSS",
+                        "edge": -1,
+                        "unit": "TICKS",
+                        "target": "ASK"
+                    },
+                    {
+                        "relativeProgress": 0,
+                        "type": "CHASE",
+                        "target": "MID",
+                        "edge": 2,
+                        "unit": "TICKS"
+                    },
+                ]
+
+            },
+            "BTC-USDT.PERP_ETH-USDT.PERP_5T_BREAKOUT_SHORT": {
+                "maxFillDifference": 0.01,
+                "spreadPriceTarget": "MID",
+                "quoteStartDuration": 0,
+                "strategyId": "68147ae8f1781b79da919a15",
+                "max_show_size": 0.1, # 10% of the total size. While sending placing, this will be converted to qty.
+                "min_show_size": 0.01, # 1% of the total size. While sending placing, this will be converted to qty.
+                "timeLimit": 60, # in seconds
+                "twapConfigs": [
+                    {
+                        "relativeProgress": -100,
+                        "type": "CROSS",
+                        "edge": -1,
+                        "unit": "TICKS",
+                        "target": "ASK"
+                    },
+                    {
+                        "relativeProgress": 0,
+                        "type": "CHASE",
+                        "target": "MID",
+                        "edge": 2,
+                        "unit": "TICKS"
+                    },
+                ]
+            },
+    }
+}

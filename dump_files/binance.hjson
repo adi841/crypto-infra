@@ -1,0 +1,80 @@
+{    
+    "subscribe": {
+        "BTCUSDT": [
+            // "btcusdt@aggTrade",
+            "btcusdt@kline_1m",
+            // "btcusdt@depth5@500ms"
+        ],
+        "ETHUSDT": [
+            // "ethusdt@aggTrade",
+            "ethusdt@kline_1m",
+            // "ethusdt@depth5@500ms"
+        ],
+        "SOLUSDT": [
+            // "solusdt@aggTrade",
+            "solusdt@kline_1m",
+            // "solusdt@depth5@500ms"
+        ],
+        "XRPUSDT": [
+            // "xrpusdt@aggTrade",
+            "xrpusdt@kline_1m",
+            // "xrpusdt@depth5@500ms"
+        ],
+        "DOGEUSDT": [
+            // "dogeusdt@aggTrade",
+            "dogeusdt@kline_1m",
+            // "dogeusdt@depth5@500ms"
+        ],
+        "ADAUSDT": [
+            // "adausdt@aggTrade",
+            "adausdt@kline_1m",
+            // "adausdt@depth5@500ms"
+        ],
+        "AVAXUSDT": [
+            // "avaxusdt@aggTrade",
+            "avaxusdt@kline_1m",
+            // "avaxusdt@depth5@500ms"
+        ],
+        "LINKUSDT": [
+            // "linkusdt@aggTrade",
+            "linkusdt@kline_1m",
+            // "linkusdt@depth5@500ms"
+        ],
+        "BNBUSDT": [
+            // "bnbusdt@aggTrade",
+            "bnbusdt@kline_1m",
+            // "bnbusdt@depth5@500ms"
+        ],
+        "DOTUSDT": [
+            // "dotusdt@aggTrade",
+            "dotusdt@kline_1m",
+            // "dotusdt@depth5@500ms"
+        ],
+        "UNIUSDT": [
+            // "uniusdt@aggTrade",
+            "uniusdt@kline_1m",
+            // "uniusdt@depth5@500ms"
+        ]
+    },
+
+    "unsubscribe": {
+        "BTCUSDT": [],
+
+        "ETHUSDT": [],
+
+        "BNBUSDT": []
+    }, 
+    "symbol_mapping": { 
+        "BTCUSDT": "BTC-USDT.PERP", 
+        "ETHUSDT": "ETH-USDT.PERP",
+        "SOLUSDT": "SOL-USDT.PERP",
+        "XRPUSDT": "XRP-USDT.PERP",
+        "DOGEUSDT": "DOGE-USDT.PERP",
+        "ADAUSDT": "ADA-USDT.PERP",
+        "AVAXUSDT": "AVAX-USDT.PERP",
+        "LINKUSDT": "LINK-USDT.PERP",
+        "BNBUSDT": "BNB-USDT.PERP",
+        "DOTUSDT": "DOT-USDT.PERP",
+        "UNIUSDT": "UNI-USDT.PERP"
+        }
+}
