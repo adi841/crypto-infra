@@ -1,0 +1,478 @@
+{
+    "data_config": {
+        "shm_config": { # shared memory config
+                "instrument_status": {
+                    "name": "instrument_status_snapshot",
+                    "num_instruments": 500,
+                    "row_format": "i i i q i", #   (instrument_id [4], version_start [4], halted_flag [4], timestamp_ns [8], version_end [4])
+                },
+                "l2_trade": {
+                    "name": "l2_trade_snapshot",
+                    "num_instruments": 500,
+                    "num_levels": 10, # number of bid-ask levels in l2 trade snapshot
+                    "price_exponent": -9, # 10^9
+                }, 
+                "instrument_atr": {
+                    "name": "instrument_atr_snapshot",
+                    "num_instruments": 500,
+                    "row_format": "i i i q i", #   (instrument_id [4], version_start [4], atr [8], timestamp_ns [8], version_end [4])
+                    "price_exponent": -9, # 10^9
+                },
+                "logging": {
+                    "max_update_diff": 120, # Number of seconds for which data shm is not updated for the symbol
+                    "data_check_interval": 60, # Number of seconds after which the data is checked for staleness
+                    "socket_status_interval": 10, # Number of seconds after which the socket status is checked
+                },
+            },
+    },
+    "pairs_weight_intervals": [
+                    [0.000, 0.375, [3, 1]],
+                    [0.375, 0.75, [2, 1]],
+                    [0.75, 1.25, [1, 1]],
+                    [1.25, 1.75, [2, 3]],
+                    [1.75, 2.5, [1, 2]],
+                    [2.5, 3.5, [1, 3]],
+                    [3.5, 4.5, [1, 4]],
+                    [4.5, 5.5, [1, 5]],
+                    [5.5, 6.5, [1, 6]],
+                    [6.5, 7.5, [1, 7]],
+                    [7.5, 8.5, [1, 8]],
+                    [8.5, 9.5, [1, 9]],
+                    [9.5, 10.5, [1, 10]]
+                ],
+    
+
+    "execution_config": {
+        "exchange": ['CME'], # CME, ICE, etc.. help in query open all orders
+        "capital_per_trade": 100, # range from 0 - 50. 50 means 50% of capital
+        "qty_order_size_mult": 0, # each order should be >= 5*min_order_size 
+        "qty_eps": 0, # mkt order qty offset/or min_qty before we dump exec stats in db 
+        "client_id": 2, # aargo or cdap. Checks `clients` table in db
+        "num_workers": 3, # number of workers to run 
+        "max_data_missing": 3, # max data missing continously. Post this, an error notification is sent. `live_data.py`. 
+        "atr_lookback": 5, # To be used for exeuction ATR
+        "ratio_round_decimal": 10, # round ratio to 10 decimal places
+        "error_state_timeout": 120, # in seconds. Used in `trades_exec`
+        "staged_pair_trades_path": "./staged_trades/open_pair_orders.pkl", # Path to store staged pair trades
+        "open_pair_trades_path": "/tmp/open_pair_trades.json", # Path to store open pair trades
+
+        "zmq_signal_broker_distributor": "ipc:///tmp/trades_distributor",
+        "zmq_data": "ipc:///tmp/data_router",
+        "signal_quota": 20, # Number of signals per process
+        "initial_process_count": 3, # Number of processes to start with
+        "data_socket_timeout": 60, # Post this, the socket will be considered stale
+        "signal_socket_timeout": 120, # Post this, the socket will be considered stale
+        "signal_ack_timeout": 120, # Post this, the signal will be resent
+        "signal_resend_limit": 1, # Number of times a signal can be resent in case of no ack
+
+        "tenacity_retry_config": { # Used in `tenacity` library for retrying
+            "max_retry": 10,
+            "retry_interval": 5 # in seconds
+        },
+
+        "request_timeout_config": { # Maximum time to wait for a request to be processed in ZMQ Server
+            "place_order": 30, # in seconds
+            "modify_order": 30, # in seconds
+            "get_order_detail": 5, # in seconds
+            "cancel_order": 30
+        },
+
+        "request_retry_config": { # This is for client request retry
+            "place_order": {
+                "max_retry": 1,
+                "retry_interval": 60, # in seconds
+            },
+            "cancel_order": {
+                "max_retry": 2, # Should be more than 1. As in case of custom_execution, we might have to have to send twice if the order is aggressively quoting mode.
+                "retry_interval": 60 # in seconds
+            },
+            "modify_order": {
+                "max_retry": 1,
+                "retry_interval": 60 # in seconds
+            },
+            "get_order_detail": {
+                "max_retry": 5,
+                "retry_interval": 10 # in seconds
+            }
+        },
+
+        "fix_config": {
+            "fix_xml": "/home/ubuntu/execution_engine/clients/phalguna_mangal/fixapp/TT-FIX44.xml",
+            "fix_cfg_or": "/home/ubuntu/execution_engine/clients/phalguna_mangal/fixapp/fix_cfgs/fix_conf_or.cfg",
+            "fix_cfg_recovery": "/home/ubuntu/execution_engine/clients/phalguna_mangal/fixapp/fix_cfgs/fix_conf_recov.cfg",
+            "fix_cfg_dc": "/home/ubuntu/execution_engine/clients/phalguna_mangal/fixapp/fix_cfgs/fix_conf_drop.cfg", # drop copy
+            "on_behalf_id": "SSaurabh",
+            "reset_seq_num": true,
+            "conn_timeout": 120 # in seconds. Checking for fix connection timeout.
+        },
+
+        "sleep_config": {
+            "sleep_fast": 0.1, # in seconds
+            "sleep_medium": 1, # in seconds
+            "sleep_slow": 5, # in seconds
+            "sleep_wait": 30, # in seconds
+        },
+
+        "db_config": {
+            "redisdb_config": {
+                "host": "localhost", 
+                "port": "6379",
+                "dbnum": 0
+            }
+        },
+
+        "zmq_config": {
+            "exec_client_timeout": 200, # in seconds. This is should be more than max_retry*max_retry_interval for maximum `client_request_retry_config` value.
+            "max_thread_time": 60, # in seconds
+            "monitor_interval": 300, # in seconds
+            "zmq_server": "ipc:///tmp/execution_server_0",
+            "zmq_pubsub": "ipc:///tmp/instrument_status_publisher" # for instrument status
+        }, 
+
+        "execution_parameters": {
+            "limit_price_check_threshold": 0.0002 # 2bps
+            "max_ltp_time_diff": 60 # in seconds
+            "market_open_diff": 600 # in seconds. # 15 minutes
+            "order_dict_update_interval": 15 # in seconds
+            "sec_sleep_15_mins": 1 # 1 SECOND sleep every 15 minutes as to check for instrument is trading and avoid order rejections. 
+            "x_bps_away_market": 0.0005 # 5 bps away from market price. Used in aggressive quoting.
+            "orders_dict_copy_interval": 15 # in seconds
+            "pair_aggressive_market_order_interval": 10 # in seconds
+            "pair_aggressive_market_order_count": 3 # Number of aggressive market orders to be sent. Post this, the order will be stale
+            "min_gap_order_check": 0.1 # Minimum gap between checking the same order in for loop
+            "order_obj_try_except_sleep_time": 5 # In seconds. Used when order is in try except block.
+            "order_obj_try_except_max_count": 3 # Maximum number of times the order can be in try except block. After this, the order will be put in stale mode.
+            "redis_check_interval": 5 # in seconds. Used to check for order status in redis.
+            "max_qsize": 50 # Maximum queue size for order processing. Currently using only for `THREAD_TO_MAIN_ORDER_QUEUE`
+        }
+    },
+
+    "signal_mismatch_config": {
+        "case_config": {
+            "pft_take": 10000, 
+            "stop_loss": -800,
+        },
+        "global_variable_config": {
+            "signal_execution_window_mins": 2, # in minutes. if signal comes at 22:29. it may show at 22:30:+ . so we need to look from 22:29 to 22:30+2 minutes. to check if it is executed.
+            "market_closure_gap_threshold": 10, # in minutes.  let say market is closed from 22:00 to 22:59. in backtest, the signal timestamp would be 23:00, but in live, it would be 22:59. so we need to add 1 minute to the signal timestamp in live to match it with backtest. 
+        }
+
+        "single_asset": {
+            "breakout": {
+                "entry": {
+                    "exec_purpose": "sa_init_exec_entry",
+                    "match_type": 1,
+                    "is_quoting": 1, # 1 = yes, 0 = no
+                    "is_entry": 1, # 1 = yes, 0 = no
+                    "case_range": [0, 9000] # signal case will always within this range.
+                },
+                "normal_exit": {
+                    "exec_purpose": "sa_init_exec_exit",
+                    "match_type": 1, 
+                    "is_quoting": 1,
+                    "is_entry": 0,
+                    "case_range": [0, 9000] # signal case will always within this range.
+                }
+                "stop_loss": {
+                    "exec_purpose": "sa_stop_loss_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [-1000, -800] # signal case will always within this range.
+                }
+                "pft_take": {
+                    "exec_purpose": "sa_pft_take_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [10000, 12000] # signal case will always within this range.
+                },
+                "sl_market_exit": {
+                    "exec_purpose": "sa_sl_market_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [-1000, -800]
+                },
+                "tp_market_exit": {
+                    "exec_purpose": "sa_tp_market_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [10000, 12000] # signal case will always within this range.
+                },
+                "imbalance_market_exit": {
+                    "exec_purpose": "sa_imbalance_market_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [0, 9000] # signal case will always within this range.
+                }
+            },
+            "reversal": {
+                "entry": {
+                    "exec_purpose": "sa_init_exec_entry",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 1,
+                    "case_range": [0, 9000] # signal case will always within this range.
+                },
+                "second_entry": {
+                    "exec_purpose": "sa_init_exec_2nd_entry",
+                    "match_type": 1,
+                    "is_quoting": 0,
+                    "is_entry": 1,
+                    "case_range": [0, 9000] # signal case will always within this range.
+                },
+                 "normal_exit": {
+                    "exec_purpose": "sa_init_exec_exit",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 0,
+                    "case_range": [0, 9000] # signal case will always within this range.
+                },
+                "stop_loss": {
+                    "exec_purpose": "sa_stop_loss_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [-1000, -800] # signal case will always within this range.
+                },
+                "pft_take": {
+                    "exec_purpose": "sa_pft_take_exit",
+                    "match_type": 1,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [10000, 12000] # signal case will always within this range.
+                },
+                "sl_market_exit": {
+                    "exec_purpose": "sa_sl_market_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [-1000, -800] # signal case will always within this range.
+                },
+                "tp_market_exit": {
+                    "exec_purpose": "sa_tp_market_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [10000, 12000] # signal case will always within this range.
+                },
+                "imbalance_market_exit": {
+                    "exec_purpose": "sa_imbalance_market_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [0, 9000] # signal case will always within this range.
+                }
+            }
+        },
+        "pairs": { # 1 = exact, 0 = non exact. exec_purpose: `log_monitoring` table
+            "breakout": {
+                "entry": {
+                    "exec_purpose": "pairs_init_exec_entry",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 1,
+                    "case_range": [-1000, 12000] # since its pairs, all the entry and exit cases will be within this range.
+                },
+                "normal_exit": {
+                    "exec_purpose": "pairs_init_exec_exit",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 0,
+                    "case_range": [-1000, 12000] # since its pairs, all the entry and exit cases will be within this range.
+                }
+                "stop_loss": {
+                    "exec_purpose": "pairs_stop_loss_exit",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 0,
+                    "case_range": [-1000, -800] # signal case will always within this range.
+                }
+                "pft_take": {
+                    "exec_purpose": "pairs_pft_take_exit",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 0,
+                    "case_range": [10000, 12000] # signal case will always within this range.
+                },
+                "imbalance_market_exit": {
+                    "exec_purpose": "pairs_imbalance_market_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [0, 9000] # signal case will always within this range.
+                },
+            },
+            "reversal": {
+                "entry": {
+                    "exec_purpose": "pairs_init_exec_entry",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 1,
+                    "case_range": [-1000, 12000] # since its pairs, all the entry and exit cases will be within this range.
+                },
+                "second_entry": {
+                    "exec_purpose": "pairs_init_exec_2nd_entry",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 1,
+                    "case_range": [0, 9000] # since its pairs, all the entry and exit cases will be within this range.
+                },
+                "normal_exit": {
+                    "exec_purpose": "pairs_init_exec_exit",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 0,
+                    "case_range": [-1000, 12000] # signal case will always within this range.
+                },
+                "stop_loss": {
+                    "exec_purpose": "pairs_stop_loss_exit",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 0,
+                    "case_range": [-1000, -800] # signal case will always within this range.
+                },
+                "pft_take": {
+                    "exec_purpose": "pairs_pft_take_exit",
+                    "match_type": 1,
+                    "is_quoting": 1,
+                    "is_entry": 0,
+                    "case_range": [0, 9000] # signal case will always within this range.
+                },
+                "imbalance_market_exit": {
+                    "exec_purpose": "pairs_imbalance_market_exit",
+                    "match_type": 0,
+                    "is_quoting": 0,
+                    "is_entry": 0,
+                    "case_range": [0, 9000] # signal case will always within this range.
+                },
+            }
+        }
+    },
+    "signal_gen_config": {
+        "time_zone": "America/New_York",
+        "offset": "18:00:00",
+        "zmq_signal_broker_receiver": "ipc:///tmp/trades_receiver", # global config: trades_receiver
+        "zmq_data": "ipc:///tmp/data_router",
+        "lookback_days": 365,
+        "init_timedelta": 5, # last n minutes to start. Ex: start_Time: 12:00, init_timedelta: 5, start_time: 11:55. Only regular trading hours
+        "deque_maxlen": 5,
+        "recover_time_delta": 600, # in secs. If 600, it means that if we get instrument status as 0 and it flips to 1 within 600 secs, we will consider it as a recovery
+        "parameter_config": {
+            "bb_lookback_candle": {
+                "5T": 27600, 
+                "15T": 9200, 
+                "30T": 4600, 
+                "60T": 2300, 
+                "120T": 1150, 
+                "240T": 575, 
+                "480T": 285,
+                "720T": 190
+            }
+            "rsi_tp_mult": 5,
+
+            "market_signal_ma": {
+                "fast_ma": 20,
+                "slow_ma": 40
+            },
+            "atr_param" : {
+                '1': [7, 14, 21],
+                '2': [14],
+                '3': [7], 
+                '4': [21], 
+                '5': [5], 
+                '6': [28]
+            },
+            "signal_timeperiod_mapping":{
+                "bb": {
+                    "1": [20],
+                    "2": [10, 20],
+                    "3": [10, 20, 30],
+                    "4": [10, 20, 30, 40],
+                    "5": [10, 20, 30, 40, 50],
+                    "6": [10, 20, 30, 40, 50, 60],
+                    "7": [30, 40, 50, 60],
+                    "8": [10],
+                    "9": [30],
+                    "10": [40],
+                    "11": [50],
+                    "12": [60]
+                },
+                "rsi": {
+                    "1": [20],
+                    "2": [10, 20],
+                    "3": [10, 20, 30],
+                    "4": [10, 20, 30, 40],
+                    "5": [10, 20, 30, 40, 50],
+                    "6": [10, 20, 30, 40, 50, 60],
+                    "7": [30, 40, 50, 60],
+                    "8": [10],
+                    "9": [30],
+                    "10": [40],
+                    "11": [50],
+                    "12": [60]
+                }
+            }
+        },           
+        "coin_param": {
+            "breakout":{
+                "MGC": {
+                    "model_process_dict": {
+                        "0": [60000163, 60000164, 60000179, 60000180, 60000547, 60000548, 60000563, 60000564]
+                    }
+                    "symbol": "MGCQ5"
+                },
+                "MNQ":
+                    {
+                        "model_process_dict": {
+                            "0": [60000035, 60000036, 60000051, 60000052, 60000419, 60000420, 60000435, 60000436]
+                        },
+                    "symbol": "MNQU5"            
+                    },
+            },
+
+            "reversal": {
+                "MNQ": {
+                    "model_process_dict": {
+                        "0": [70000069, 70000071, 70000101, 70000103, 70000837, 70000839, 70000869, 70000871]
+                    },
+                    "symbol": "MNQU5"
+                },
+                "MGC": {
+                    "model_process_dict": {
+                        "0": [70000325, 70000327, 70000357, 70000359, 70001093, 70001095, 70001125, 70001127]
+                    },
+                    "symbol": "MGCQ5"
+                },
+            }
+
+            "pair_breakout": {
+                "micro_contract_mapping": {
+                    },
+                "MNQ_MES": {
+                    "model_process_dict":{
+                        "0": [90000021, 90000023, 90000053, 90000055]
+                    },
+                    "coin_1": "MNQU5",
+                    "coin_2": "MESU5"
+                },
+            },
+            "pair_reversal": {
+                "micro_contract_mapping": {
+                    },
+                "MNQ_MES": {
+                    "model_process_dict":{
+                        "0": [80000001, 80000005, 80000065, 80000069, 80000897, 80000901, 80000961, 80000965]
+                    },
+                    "coin_1": "MNQU5",
+                    "coin_2": "MESU5"
+                },
+
+            }
+        }
+    }
+}
+

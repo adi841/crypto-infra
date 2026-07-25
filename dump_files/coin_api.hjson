@@ -1,0 +1,25 @@
+{
+    "okx": {
+        "symbols": ["OKEX_PERP_BTC_USDT", "OKEX_PERP_ETH_USDT", "OKEX_PERP_SOL_USDT", "OKEX_PERP_XRP_USDT", "OKEX_PERP_DOGE_USDT", "OKEX_PERP_AVAX_USDT"],
+        "symbol_mapping": {
+            "OKEX_PERP_BTC_USDT": "BTC-USDT.PERP",
+            "OKEX_PERP_ETH_USDT": "ETH-USDT.PERP",
+            "OKEX_PERP_SOL_USDT": "SOL-USDT.PERP",
+            "OKEX_PERP_XRP_USDT": "XRP-USDT.PERP",
+            "OKEX_PERP_DOGE_USDT": "DOGE-USDT.PERP",
+            "OKEX_PERP_AVAX_USDT": "AVAX-USDT.PERP"
+        }
+    },
+    "binance": {
+        "symbols": ["BINANCEFTS_PERP_BTC_USDT", "BINANCEFTS_PERP_ETH_USDT", "BINANCEFTS_PERP_SOL_USDT", "BINANCEFTS_PERP_XRP_USDT", "BINANCEFTS_PERP_DOGE_USDT", "BINANCEFTS_PERP_AVAX_USDT"],
+        "symbol_mapping": {
+            "BINANCEFTS_PERP_BTC_USDT": "BTC-USDT.PERP",
+            "BINANCEFTS_PERP_ETH_USDT": "ETH-USDT.PERP",
+            "BINANCEFTS_PERP_SOL_USDT": "SOL-USDT.PERP",
+            "BINANCEFTS_PERP_XRP_USDT": "XRP-USDT.PERP",
+            "BINANCEFTS_PERP_DOGE_USDT": "DOGE-USDT.PERP",
+            "BINANCEFTS_PERP_AVAX_USDT": "AVAX-USDT.PERP"
+        }
+    }
+}
+

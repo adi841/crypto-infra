@@ -1,0 +1,744 @@
+{
+    "data_config": {
+        "shm_config": { # shared memory config
+                "instrument_status": {
+                    "name": "instrument_status_snapshot",
+                    "num_instruments": 500,
+                    "row_format": "i i i q i", #   (instrument_id [4], version_start [4], halted_flag [4], timestamp_ns [8], version_end [4])
+                },
+                "l2_trade": {
+                    "name": "l2_trade_snapshot",
+                    "num_instruments": 500,
+                    "num_levels": 10, # number of bid-ask levels in l2 trade snapshot
+                    "price_exponent": -9, # 10^9
+                }, 
+                "instrument_atr": {
+                    "name": "instrument_atr_snapshot",
+                    "num_instruments": 500,
+                    "row_format": "i i i q i", #   (instrument_id [4], version_start [4], atr [8], timestamp_ns [8], version_end [4])
+                    "price_exponent": -9, # 10^9
+                },
+                "logging": {
+                    "max_update_diff": 120, # Number of seconds for which data shm is not updated for the symbol
+                    "data_check_interval": 60, # Number of seconds after which the data is checked for staleness
+                    "socket_status_interval": 10, # Number of seconds after which the socket status is checked
+                },
+            },
+        }, 
+    "execution_config": {
+        "exchange": ['binance'], # CME, ICE, etc... Not being used for now.
+        "capital_per_trade": 100, # range from 0 - 50. 50 means 50% of capital
+        "qty_order_size_mult": 0, # each order should be >= 5*min_order_size 
+        "qty_eps": 0, # mkt order qty offset/or min_qty before we dump exec stats in db 
+        "client_id": 1, # aargo or cdap. Checks `clients` table in db
+        "num_workers": 2, # number of workers to run 
+        "max_data_missing": 3, # max data missing continously. Post this, an error notification is sent. `live_data.py`. 
+        "num_binance_websockets": 3, # number of binance websockets to run
+        "ratio_round_decimal": 10, # round ratio to 10 decimal places
+        "error_state_timeout": 120, # in seconds. Used in `trades_exec`
+        "netting": 0, # 1 = yes(net orders with each other), 0 = no
+        "leverage": 5, # 10 means 10x leverage
+        "use_compounding": 1, # 1 = yes, 0 = no
+
+        "zmq_data": "ipc://@data_router",
+        "signal_quota": 20, # Number of signals per process
+        "initial_process_count": 3, # Number of processes to start with
+        "data_socket_timeout": 60, # Post this, the socket will be considered stale
+        "signal_socket_timeout": 120, # Post this, the socket will be considered stale
+        "signal_ack_timeout": 120, # Post this, the signal will be resent
+        "signal_resend_limit": 1, # Number of times a signal can be resent in case of no ack
+
+        "base_rest_url": "https://v58uqj12o1.tuntsehc.treadfi.com",
+        "base_ws_url": "wss://v58uqj12o1.tuntsehc.treadfi.com",
+
+        "tenacity_retry_config": { # Used in `tenacity` library for retrying
+            "max_retry": 10,
+            "retry_interval": 5 # in seconds
+        },
+
+        "request_timeout_config": { # Maximum time to wait for a request to be processed in ZMQ Server
+            "place_order": 30, # in seconds
+            "modify_order": 30, # in seconds
+            "get_order_detail": 5, # in seconds
+            "cancel_order": 30
+        },
+
+        "request_retry_config": { # This is for client request retry
+            "place_order": {
+                "max_retry": 1,
+                "retry_interval": 60, # in seconds
+            },
+            "cancel_order": {
+                "max_retry": 2, # Should be more than 1. As in case of custom_execution, we might have to have to send twice if the order is aggressively quoting mode.
+                "retry_interval": 60 # in seconds
+            },
+            "modify_order": {
+                "max_retry": 1,
+                "retry_interval": 60 # in seconds
+            },
+            "get_order_detail": {
+                "max_retry": 5,
+                "retry_interval": 10 # in seconds
+            }
+        },
+
+        "reconciliation_config": {
+            "reconciliation_interval": 20, # in seconds
+            "reconciliation_lookback": 1800, # in seconds. # Reconcile orders placed in last 1800 seconds.
+        },
+        
+        "sleep_config": {
+            "sleep_fast": 0.1, # in seconds
+            "sleep_medium": 1, # in seconds
+            "sleep_slow": 5, # in seconds
+            "sleep_wait": 30, # in seconds
+        },
+
+        "db_config": {
+            "redisdb_config": {
+                "host": "localhost", 
+                "port": "6379",
+                "dbnum": 0
+            }
+        },
+
+        "zmq_config": {
+            "exec_client_timeout": 200, # in seconds. This is should be more than max_retry*max_retry_interval for maximum `client_request_retry_config` value.
+            "max_thread_time": 60, # in seconds
+            "monitor_interval": 300, # in seconds
+            "zmq_server": "ipc://@execution_server_0",
+            "zmq_pubsub": "ipc://@instrument_status_publisher" # for instrument status
+        }, 
+    },
+
+    "signal_gen_config": {
+        "time_zone": "UTC", # UTC
+        "offset": "00:00:00",
+        "zmq_data": "ipc://@data_router",
+        "lookback_days": 300,
+        "init_timedelta": 5, # last n minutes to start. Ex: start_Time: 12:00, init_timedelta: 5, start_time: 11:55. Only regular trading hours
+        "deque_maxlen": 3,
+        "recover_time_delta": 600, # in secs. If 600, it means that if we get instrument status as 0 and it flips to 1 within 600 secs, we will consider it as a recovery
+        "max_data_retry": 6, # max number of times to retry data fetching. Used for ZMQ Binance server.
+        "data_retry_interval": 1, # in seconds. Interval to retry data fetching.
+        "parameter_config": {
+            # Per-sleeve fixed cost PER FILL (bundle FIXED_COST_per_trade). DM/PM/PLL live
+            # processes read their own key; pair_relative_value is documentation only —
+            # its kernel costs stay frozen in the bundle for threshold parity (live.py).
+            "fixed_cost": {
+                "directional_momentum": 0.000115,
+                "pair_momentum": 0.000115,
+                "pair_lead_lag": 0.000115,
+                "pair_relative_value": 0.000115 # documentation only — see note above
+            },
+            # Per-symbol slippage fraction, PERP-keyed. Sleeve universe = 11 assets
+            # (AAVE dropped, DOT/UNI added at the new-sleeve migration).
+            slippage_hlc3_dict: {'BTC-USDT.PERP': 5.5e-05, 'ETH-USDT.PERP': 5.5e-05, 'SOL-USDT.PERP': 0.0001, 'DOGE-USDT.PERP': 0.0001, 'XRP-USDT.PERP': 0.0001, 'ADA-USDT.PERP': 0.0001, 'BNB-USDT.PERP': 0.0001, 'LINK-USDT.PERP': 0.0001, 'AVAX-USDT.PERP': 0.0001, 'DOT-USDT.PERP': 0.0001, 'UNI-USDT.PERP': 0.0001}
+            slippage_raw_dict: {'BTC-USDT.PERP': 6.6e-05, 'ETH-USDT.PERP': 6.6e-05, 'SOL-USDT.PERP': 0.00012, 'DOGE-USDT.PERP': 0.00012, 'XRP-USDT.PERP': 0.00012, 'ADA-USDT.PERP': 0.00012, 'BNB-USDT.PERP': 0.00012, 'LINK-USDT.PERP': 0.00012, 'AVAX-USDT.PERP': 0.00012, 'DOT-USDT.PERP': 0.00012, 'UNI-USDT.PERP': 0.00012}
+        },
+        # Per-sleeve frozen-bundle + EOD-artifact paths (live + EOD reference). The
+        # bundle params.json is the SOURCE OF TRUTH for kernel params/universe; artifacts
+        # are produced by eod_scripts/<sleeve>/ builders in signal_generation_crypto.
+        "sleeve_config": {
+            "directional_momentum": {
+                "strategy": "DMP_v3_2",
+                "params_path": "/home/rocky/crypto_sims/directional_momentum_production/params.json",
+                "rv_alloc_bounds_path": "/home/rocky/codebase/signal_generation_crypto/eod_scripts/directional_momentum/output/rv_alloc_bounds.parquet", # frozen-IS one-shot (build_rv_alloc_bounds.py)
+                "r_state_path": "/home/rocky/codebase/signal_generation_crypto/eod_scripts/directional_momentum/output/r_state_daily.parquet" # NIGHTLY (build_r_state.py) — R throttles SHORT entries
+            },
+            "pair_relative_value": {
+                "strategy": "QR1_v4",
+                "params_path": "/home/rocky/crypto_sims/pair_relative_value_production/params.json",
+                "qr1_cell_constants_path": "/home/rocky/codebase/signal_generation_crypto/eod_scripts/pair_relative_value/qr1_cell_constants.parquet", # frozen-IS one-shot (build_qr1_cell_constants.py) — COPIED into the bundle data/
+                "expo_daily_path": "/home/rocky/crypto_sims/pair_relative_value_production/data/expo_daily.parquet" # NIGHTLY (build_expo_daily.py) — auto-copied into the bundle data/
+            },
+            "pair_momentum": {
+                "strategy": "B1_v8_v10",
+                "params_path": "/home/rocky/crypto_sims/pair_momentum_production/params.json",
+                "rv_alloc_bounds_path": "/home/rocky/codebase/signal_generation_crypto/eod_scripts/pair_momentum/output/rv_alloc_bounds.parquet", # frozen-IS one-shot (build_rv_alloc_bounds.py)
+                "r_state_path": "/home/rocky/codebase/signal_generation_crypto/eod_scripts/pair_momentum/output/r_state_daily.parquet" # NIGHTLY (build_r_state.py) — R scales ALL new entries
+            },
+            "pair_lead_lag": {
+                "strategy": "QR31_v2",
+                "params_path": "/home/rocky/crypto_sims/pair_lead_lag_production/params.json",
+                "activity_counts_path": "/home/rocky/crypto_sims/pair_lead_lag_production/data/leadlag_activity_counts.parquet", # frozen history shipped with the bundle
+                "qr31_cell_constants_path": "/home/rocky/codebase/signal_generation_crypto/eod_scripts/pair_lead_lag/output/qr31_cell_constants.parquet", # frozen-IS one-shot (build_qr31_cell_constants.py)
+                "mult_daily_path": "/home/rocky/codebase/signal_generation_crypto/eod_scripts/pair_lead_lag/output/mult_daily.parquet" # NIGHTLY (build_mult_daily.py) — daily risk mult
+            }
+        },
+        # Unit order below = FROZEN BUNDLE UNIVERSE ORDER. Global parent ids are packed
+        # cumulatively from each band base in this order — DO NOT reorder or insert;
+        # a new asset/pair goes at the END with the next free block.
+        # Band map: 1x directional_momentum · 2x retired · 3x pair_relative_value ·
+        # 4x pair_momentum · 5x pair_lead_lag · 6/7x legacy single-asset · 8/9x free.
+        "coin_param": {
+            # directional_momentum (DMP_v3_2) — band 1xxxxxxx. 11 single assets x 4 TFs (5/15/30/60)
+            # x LONG/SHORT = 8 cells/asset, ids packed 8 per asset (LONG at even offset, SHORT at +1).
+            # Entry keys are the bare asset (--coin1 BTC); single-asset: coin_1 only, NO coin_2.
+            "directional_momentum": {
+                "BTC": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000001, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000001, 10000002, 10000003, 10000004, 10000005, 10000006, 10000007, 10000008]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000009, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000009, 10000010, 10000011, 10000012, 10000013, 10000014, 10000015, 10000016]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "AVAX": {
+                    "coin_1": "AVAX-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000017, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000017, 10000018, 10000019, 10000020, 10000021, 10000022, 10000023, 10000024]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BNB": {
+                    "coin_1": "BNB-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000025, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000025, 10000026, 10000027, 10000028, 10000029, 10000030, 10000031, 10000032]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "UNI": {
+                    "coin_1": "UNI-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000033, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000033, 10000034, 10000035, 10000036, 10000037, 10000038, 10000039, 10000040]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "DOT": {
+                    "coin_1": "DOT-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000041, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000041, 10000042, 10000043, 10000044, 10000045, 10000046, 10000047, 10000048]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "SOL": {
+                    "coin_1": "SOL-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000049, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000049, 10000050, 10000051, 10000052, 10000053, 10000054, 10000055, 10000056]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "LINK": {
+                    "coin_1": "LINK-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000057, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000057, 10000058, 10000059, 10000060, 10000061, 10000062, 10000063, 10000064]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "XRP": {
+                    "coin_1": "XRP-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000065, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000065, 10000066, 10000067, 10000068, 10000069, 10000070, 10000071, 10000072]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ADA": {
+                    "coin_1": "ADA-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000073, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000073, 10000074, 10000075, 10000076, 10000077, 10000078, 10000079, 10000080]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "DOGE": {
+                    "coin_1": "DOGE-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 10000081, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [10000081, 10000082, 10000083, 10000084, 10000085, 10000086, 10000087, 10000088]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                }
+            },
+            # pair_relative_value (QR1_v4) — band 3xxxxxxx. 15 pairs x 5 TFs (15/30/60/120/240),
+            # STRIDE 4 per cell (2 entries x 2 legs): base +0, leg-2 +1/+3, tranche-2 DB stream +2.
+            # 20 ids reserved per pair. SHORT-only sleeve.
+            "pair_relative_value": {
+                "BTC_SOL": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "SOL-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000001, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000001, 30000005, 30000009, 30000013, 30000017]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_XRP": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "XRP-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000021, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000021, 30000025, 30000029, 30000033, 30000037]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_DOGE": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "DOGE-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000041, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000041, 30000045, 30000049, 30000053, 30000057]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_ADA": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "ADA-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000061, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000061, 30000065, 30000069, 30000073, 30000077]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_AVAX": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "AVAX-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000081, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000081, 30000085, 30000089, 30000093, 30000097]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_LINK": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "LINK-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000101, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000101, 30000105, 30000109, 30000113, 30000117]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_BNB": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "BNB-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000121, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000121, 30000125, 30000129, 30000133, 30000137]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_SOL": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "SOL-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000141, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000141, 30000145, 30000149, 30000153, 30000157]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_XRP": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "XRP-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000161, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000161, 30000165, 30000169, 30000173, 30000177]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_DOGE": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "DOGE-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000181, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000181, 30000185, 30000189, 30000193, 30000197]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_ADA": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "ADA-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000201, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000201, 30000205, 30000209, 30000213, 30000217]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_AVAX": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "AVAX-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000221, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000221, 30000225, 30000229, 30000233, 30000237]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_LINK": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "LINK-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000241, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000241, 30000245, 30000249, 30000253, 30000257]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_BNB": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "BNB-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000261, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000261, 30000265, 30000269, 30000273, 30000277]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_ETH": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "ETH-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 30000281, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [30000281, 30000285, 30000289, 30000293, 30000297]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                }
+            },
+            # pair_momentum (B1_v8_v10) — band 4xxxxxxx. 17 pairs x 5 TFs (5/15/30/60/120),
+            # STRIDE 2 per cell (single entry x 2 legs): base +0, leg-2 +1. 10 ids/pair. LONG-only.
+            # NOTE bundle order interleaves BTC/ETH legs — do not reorder.
+            "pair_momentum": {
+                "BTC_SOL": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "SOL-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000001, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000001, 40000003, 40000005, 40000007, 40000009]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_SOL": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "SOL-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000011, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000011, 40000013, 40000015, 40000017, 40000019]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_XRP": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "XRP-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000021, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000021, 40000023, 40000025, 40000027, 40000029]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_XRP": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "XRP-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000031, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000031, 40000033, 40000035, 40000037, 40000039]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_DOGE": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "DOGE-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000041, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000041, 40000043, 40000045, 40000047, 40000049]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_DOGE": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "DOGE-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000051, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000051, 40000053, 40000055, 40000057, 40000059]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_ADA": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "ADA-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000061, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000061, 40000063, 40000065, 40000067, 40000069]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_ADA": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "ADA-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000071, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000071, 40000073, 40000075, 40000077, 40000079]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_AVAX": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "AVAX-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000081, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000081, 40000083, 40000085, 40000087, 40000089]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_AVAX": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "AVAX-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000091, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000091, 40000093, 40000095, 40000097, 40000099]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_LINK": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "LINK-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000101, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000101, 40000103, 40000105, 40000107, 40000109]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_LINK": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "LINK-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000111, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000111, 40000113, 40000115, 40000117, 40000119]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_DOT": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "DOT-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000121, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000121, 40000123, 40000125, 40000127, 40000129]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_DOT": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "DOT-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000131, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000131, 40000133, 40000135, 40000137, 40000139]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_UNI": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "UNI-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000141, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000141, 40000143, 40000145, 40000147, 40000149]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_UNI": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "UNI-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000151, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000151, 40000153, 40000155, 40000157, 40000159]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_ETH": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "ETH-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 40000161, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [40000161, 40000163, 40000165, 40000167, 40000169]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                }
+            },
+            # pair_lead_lag (QR31_v2) — band 5xxxxxxx. 19 pairs x 5 TFs (15/30/60/120/240),
+            # STRIDE 2 per cell: base +0, leg-2 +1. 10 ids/pair. LONG-only.
+            # Moved off the historic 2xxxxxxx band (dead B1_v8_v9 rows live there).
+            "pair_lead_lag": {
+                "BTC_SOL": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "SOL-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000001, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000001, 50000003, 50000005, 50000007, 50000009]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_XRP": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "XRP-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000011, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000011, 50000013, 50000015, 50000017, 50000019]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_DOGE": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "DOGE-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000021, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000021, 50000023, 50000025, 50000027, 50000029]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_ADA": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "ADA-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000031, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000031, 50000033, 50000035, 50000037, 50000039]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_AVAX": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "AVAX-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000041, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000041, 50000043, 50000045, 50000047, 50000049]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_LINK": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "LINK-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000051, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000051, 50000053, 50000055, 50000057, 50000059]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_BNB": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "BNB-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000061, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000061, 50000063, 50000065, 50000067, 50000069]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_DOT": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "DOT-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000071, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000071, 50000073, 50000075, 50000077, 50000079]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_UNI": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "UNI-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000081, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000081, 50000083, 50000085, 50000087, 50000089]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_SOL": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "SOL-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000091, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000091, 50000093, 50000095, 50000097, 50000099]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_XRP": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "XRP-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000101, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000101, 50000103, 50000105, 50000107, 50000109]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_DOGE": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "DOGE-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000111, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000111, 50000113, 50000115, 50000117, 50000119]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_ADA": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "ADA-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000121, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000121, 50000123, 50000125, 50000127, 50000129]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_AVAX": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "AVAX-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000131, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000131, 50000133, 50000135, 50000137, 50000139]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_LINK": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "LINK-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000141, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000141, 50000143, 50000145, 50000147, 50000149]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_BNB": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "BNB-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000151, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000151, 50000153, 50000155, 50000157, 50000159]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_DOT": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "DOT-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000161, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000161, 50000163, 50000165, 50000167, 50000169]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "ETH_UNI": {
+                    "coin_1": "ETH-USDT.PERP",
+                    "coin_2": "UNI-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000171, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000171, 50000173, 50000175, 50000177, 50000179]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                },
+                "BTC_ETH": {
+                    "coin_1": "BTC-USDT.PERP",
+                    "coin_2": "ETH-USDT.PERP",
+                    "socket_key": 0,
+                    "start_parent_id": 50000181, # global base for this unit — MUST match submodel_parameters/child_id_info
+                    "model_process_dict": {
+                        "0": [50000181, 50000183, 50000185, 50000187, 50000189]
+                    } # ops inventory: this unit's base-cell parent ids (signal streams)
+                }
+            }
+        }
+    }
+}

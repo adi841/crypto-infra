@@ -1,0 +1,444 @@
+{
+    // magha som child_id_params config — SUFFIX-LESS exec-id scheme: every cell of a
+    // pair (all TFs, all sleeves) points at that pair's single MAGHA_SOM id from
+    // db_scripts/client_state/exec_params.yaml. 19 blocks, one per pair, merged across
+    // the three pair sleeves via the | OR-filter on strategy_name.
+    // directional_momentum is EXCLUDED until a single-asset execution path (and a
+    // single-asset exec id) exists — its rows carry coin (not coin1), so strategy_name
+    // must stay the FIRST filter or the filter loop KeyErrors on coin1.
+    "som": {
+        // identity mapping: the new sleeve rows already store internal .PERP names
+        "symbol_mapping": {
+            "BTC-USDT.PERP": "BTC-USDT.PERP",
+            "ETH-USDT.PERP": "ETH-USDT.PERP",
+            "SOL-USDT.PERP": "SOL-USDT.PERP",
+            "XRP-USDT.PERP": "XRP-USDT.PERP",
+            "DOGE-USDT.PERP": "DOGE-USDT.PERP",
+            "ADA-USDT.PERP": "ADA-USDT.PERP",
+            "AVAX-USDT.PERP": "AVAX-USDT.PERP",
+            "LINK-USDT.PERP": "LINK-USDT.PERP",
+            "BNB-USDT.PERP": "BNB-USDT.PERP",
+            "DOT-USDT.PERP": "DOT-USDT.PERP",
+            "UNI-USDT.PERP": "UNI-USDT.PERP"
+        },
+
+        "BTC_SOL": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "SOL-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 1,
+                "init_algo_off_hours": 1,
+                "init_2nd_entry_execution_algo": 1,
+                "pft_take_execution_algo": 1,
+                "stop_loss_execution_algo": 1,
+                "exit_execution_algo": 1,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "BTC_XRP": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "XRP-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 2,
+                "init_algo_off_hours": 2,
+                "init_2nd_entry_execution_algo": 2,
+                "pft_take_execution_algo": 2,
+                "stop_loss_execution_algo": 2,
+                "exit_execution_algo": 2,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "BTC_DOGE": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "DOGE-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 3,
+                "init_algo_off_hours": 3,
+                "init_2nd_entry_execution_algo": 3,
+                "pft_take_execution_algo": 3,
+                "stop_loss_execution_algo": 3,
+                "exit_execution_algo": 3,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "BTC_ADA": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "ADA-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 4,
+                "init_algo_off_hours": 4,
+                "init_2nd_entry_execution_algo": 4,
+                "pft_take_execution_algo": 4,
+                "stop_loss_execution_algo": 4,
+                "exit_execution_algo": 4,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "BTC_AVAX": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "AVAX-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 5,
+                "init_algo_off_hours": 5,
+                "init_2nd_entry_execution_algo": 5,
+                "pft_take_execution_algo": 5,
+                "stop_loss_execution_algo": 5,
+                "exit_execution_algo": 5,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "BTC_LINK": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "LINK-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 6,
+                "init_algo_off_hours": 6,
+                "init_2nd_entry_execution_algo": 6,
+                "pft_take_execution_algo": 6,
+                "stop_loss_execution_algo": 6,
+                "exit_execution_algo": 6,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "BTC_BNB": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "BNB-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 7,
+                "init_algo_off_hours": 7,
+                "init_2nd_entry_execution_algo": 7,
+                "pft_take_execution_algo": 7,
+                "stop_loss_execution_algo": 7,
+                "exit_execution_algo": 7,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "BTC_DOT": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "DOT-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 8,
+                "init_algo_off_hours": 8,
+                "init_2nd_entry_execution_algo": 8,
+                "pft_take_execution_algo": 8,
+                "stop_loss_execution_algo": 8,
+                "exit_execution_algo": 8,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "BTC_UNI": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "UNI-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 9,
+                "init_algo_off_hours": 9,
+                "init_2nd_entry_execution_algo": 9,
+                "pft_take_execution_algo": 9,
+                "stop_loss_execution_algo": 9,
+                "exit_execution_algo": 9,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "ETH_SOL": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "ETH-USDT.PERP",
+                "coin2": "SOL-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 10,
+                "init_algo_off_hours": 10,
+                "init_2nd_entry_execution_algo": 10,
+                "pft_take_execution_algo": 10,
+                "stop_loss_execution_algo": 10,
+                "exit_execution_algo": 10,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "ETH_XRP": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "ETH-USDT.PERP",
+                "coin2": "XRP-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 11,
+                "init_algo_off_hours": 11,
+                "init_2nd_entry_execution_algo": 11,
+                "pft_take_execution_algo": 11,
+                "stop_loss_execution_algo": 11,
+                "exit_execution_algo": 11,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "ETH_DOGE": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "ETH-USDT.PERP",
+                "coin2": "DOGE-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 12,
+                "init_algo_off_hours": 12,
+                "init_2nd_entry_execution_algo": 12,
+                "pft_take_execution_algo": 12,
+                "stop_loss_execution_algo": 12,
+                "exit_execution_algo": 12,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "ETH_ADA": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "ETH-USDT.PERP",
+                "coin2": "ADA-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 13,
+                "init_algo_off_hours": 13,
+                "init_2nd_entry_execution_algo": 13,
+                "pft_take_execution_algo": 13,
+                "stop_loss_execution_algo": 13,
+                "exit_execution_algo": 13,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "ETH_AVAX": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "ETH-USDT.PERP",
+                "coin2": "AVAX-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 14,
+                "init_algo_off_hours": 14,
+                "init_2nd_entry_execution_algo": 14,
+                "pft_take_execution_algo": 14,
+                "stop_loss_execution_algo": 14,
+                "exit_execution_algo": 14,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "ETH_LINK": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "ETH-USDT.PERP",
+                "coin2": "LINK-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 15,
+                "init_algo_off_hours": 15,
+                "init_2nd_entry_execution_algo": 15,
+                "pft_take_execution_algo": 15,
+                "stop_loss_execution_algo": 15,
+                "exit_execution_algo": 15,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "ETH_BNB": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "ETH-USDT.PERP",
+                "coin2": "BNB-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 16,
+                "init_algo_off_hours": 16,
+                "init_2nd_entry_execution_algo": 16,
+                "pft_take_execution_algo": 16,
+                "stop_loss_execution_algo": 16,
+                "exit_execution_algo": 16,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "ETH_DOT": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "ETH-USDT.PERP",
+                "coin2": "DOT-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 17,
+                "init_algo_off_hours": 17,
+                "init_2nd_entry_execution_algo": 17,
+                "pft_take_execution_algo": 17,
+                "stop_loss_execution_algo": 17,
+                "exit_execution_algo": 17,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "ETH_UNI": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "ETH-USDT.PERP",
+                "coin2": "UNI-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 18,
+                "init_algo_off_hours": 18,
+                "init_2nd_entry_execution_algo": 18,
+                "pft_take_execution_algo": 18,
+                "stop_loss_execution_algo": 18,
+                "exit_execution_algo": 18,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        },
+        "BTC_ETH": {
+            "filters": {
+                "client_id": 1, // REQUIRED — popped, scopes child_id_info
+                "strategy_name": "pair_relative_value|pair_momentum|pair_lead_lag", // keep BEFORE coin1 (DM rows have no coin1)
+                "asset_type": "pairs",
+                "coin1": "BTC-USDT.PERP",
+                "coin2": "ETH-USDT.PERP"
+            },
+            "parameters": {
+                "client_id": 1,
+                "destination": null,
+                "init_algo_regular_hours": 19,
+                "init_algo_off_hours": 19,
+                "init_2nd_entry_execution_algo": 19,
+                "pft_take_execution_algo": 19,
+                "stop_loss_execution_algo": 19,
+                "exit_execution_algo": 19,
+                "exchange": "Binance",
+                "account": "Testing",
+                "use_table_symbol": false
+            }
+        }
+    }
+}

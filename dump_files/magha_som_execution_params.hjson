@@ -1,0 +1,347 @@
+{
+    // magha som execution params — SUFFIX-LESS scheme: one mleg block per PAIR, no
+    // TF/side keys. The 900-block vaisakha-era grid encoded no real differentiation
+    // (all fields constant except duration), and order_name/order_key is an opaque
+    // equality-join label everywhere in the engine.
+    //
+    // Consumers:
+    //   grouping_order_params -> trading client (ZMQ_SERVER), hot-reloadable via SIGUSR1
+    //   init_order_params     -> every main_socket lane at boot (get_init_exec_params);
+    //                            the mapping is only INDEXED on exec_type 6 first-signal-
+    //                            after-boot, which no magha sleeve uses (all exec_type 2)
+    //   mleg                  -> trading client: keys MUST equal the pairs_init_exec_1
+    //                            order_name values in db_scripts/client_state/exec_params.yaml
+    //                            EXEC_PARAMS.MAGHA_SOM (asserted by client_state/magha_som_db_state.py)
+    //   sleg                  -> trading client: single-asset (directional_momentum) blocks
+    //                            keyed by BARE ASSET; keys MUST equal the sa_init_exec_1
+    //                            order_name values in EXEC_PARAMS.MAGHA_SOM (same assertion)
+    "grouping_order_params": {
+        "grouping_order_interval": 60, # in seconds. Grouping order will be placed every 60 seconds.
+        "grouping_order_offset": 5, # in seconds. If interval = 5 and offset = 1, then the first order will be placed at 1 second, second at 6 seconds, third at 11 seconds, etc.
+        "order_update_interval": 1, # in seconds. Order will be updated every 1 second.
+    },
+
+    "init_order_params": {
+        // Section must exist (lanes read it at boot) but stays empty until a sleeve
+        // moves to exec_type 6. If populated, keys are "_".join(submodel_parameters
+        // fields listed in "key") -> execution_params id.
+        "key": ["coin1", "coin2"],
+        "trading_pair_param_mapping": {}
+    },
+
+    // 19 pairs = the pair_lead_lag universe (superset of pair_relative_value and
+    // pair_momentum), magha_som_config.hjson coin_param order. duration also feeds
+    // detect_order_timeout; under pair_netting the venue TWAP duration is overridden
+    // per-slice, so these are the non-netting defaults.
+    "mleg": {
+        "BTC_SOL": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BTC_XRP": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BTC_DOGE": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BTC_ADA": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BTC_AVAX": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BTC_LINK": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BTC_BNB": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BTC_DOT": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BTC_UNI": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH_SOL": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH_XRP": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH_DOGE": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH_ADA": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH_AVAX": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH_LINK": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH_BNB": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH_DOT": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH_UNI": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BTC_ETH": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        }
+    },
+
+    // 11 single assets = the directional_momentum (DMP_v3_2) universe,
+    // magha_som_config.hjson coin_param order (bare-asset keys, coin_1 only).
+    // Same constant algo values as mleg; duration also feeds detect_order_timeout.
+    // NOTE: at duration 60s the engine protects every order at its first resolve
+    // (remaining <= 1 min), so singles execute as per-order venue TWAP pass-through;
+    // netting engages only at horizons >= 120s.
+    "sleg": {
+        "BTC": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ETH": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "AVAX": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "BNB": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "UNI": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "DOT": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "SOL": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "LINK": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "XRP": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "ADA": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        },
+        "DOGE": {
+            "duration": 60,
+            "engine_passiveness": 0.04,
+            "schedule_discretion": 0.5,
+            "exposure_tolerance": 1.0,
+            "alpha_tilt": 0.0,
+            "strategy_params": {
+                "active_limit": true
+            }
+        }
+    }
+}

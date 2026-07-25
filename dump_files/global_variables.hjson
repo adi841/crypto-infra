@@ -1,0 +1,39 @@
+{
+    "TRADEFI":{
+        SYMBOL_MAPPING : {
+            "ES": "ESU5", "NQ": "NQU5", "YM": "YMU5", "RTY": "RTYU5", 
+            "MES": "MESU5", "MNQ": "MNQU5", "MYM": "MYMU5", "M2K": "M2KU5",
+            "GC": "GCZ5", "SI": "SIN5", "HG": "HGN5", "PL": "PLN5", "PA": "PAM5", 
+            "SIL": "SILN5", "MGC": "MGCZ5",
+            "6C": "6CM5", "6E": "6EM5", "6J": "6JM5", "6B": "6BM5",
+            "ZN": "ZNM5", "ZF": "ZFM5", "ZB": "ZBM5", "ZT": "ZTM5",
+            "CL": "CLM5", "NG": "NGM5", 
+            },
+        "TRANSACTION_COST_DICT": { # Transaction costs in USD
+                "ES": 0.93, "NQ": 0.93, "YM": 0.93, "RTY": 0.93, "MES": 0.36, "MNQ": 0.36, "MYM": 0.36, "M2K": 0.36,
+                "CL": 1.13, "NG": 1.13,
+                "GC": 1.23, "SI": 1.23, "HG": 1.23, "PA": 1.23, "PL": 1.23, "MGC": 0.83, "SIL": 1.08,
+                "6A": 0.72, "6B": 0.72, "6C": 0.72, "6E": 0.72, "6J": 0.72,
+                "ZN": 0.6, "ZF": 0.6, "ZB": 0.6, "ZT": 0.6
+            },
+
+            MICRO_CONTRACTS_MAPPING: {
+                
+            },
+            "FIXED_COST" : {
+                'ES': 0.000003, 'NQ': 0.000002, 'RTY': 0.0000085, 'YM': 0.0000042, 'GC': 0.0000037, 'SI': 0.0000067, 'HG': 0.00001, 'PL': 0.00002, 'NIFTY': 0.00002, 'BANKNIFTY': 0.00002, 
+                '6E': 0.000005, '6B': 0.0000085, '6J': 0.0000085, '6C': 0.00001, 'ZN': 0.0000065, 'ZB': 0.0000064, 'ZF': 0.0000067, 'ZT': 0.0000035, 'NG': 0.000031
+            }
+    },
+    "CRYPTO":{
+        "SYMBOL_MAPPING": {
+            "BTC-USDT.PERP": "BTC-USDT.PERP", "ETH-USDT.PERP": "ETH-USDT.PERP", "SOL-USDT.PERP": "SOL-USDT.PERP", "XRP-USDT.PERP": "XRP-USDT.PERP",
+            "DOGE-USDT.PERP": "DOGE-USDT.PERP", "ADA-USDT.PERP": "ADA-USDT.PERP", "BNB-USDT.PERP": "BNB-USDT.PERP", "AAVE-USDT.PERP": "AAVE-USDT.PERP", "AVAX-USDT.PERP": "AVAX-USDT.PERP", "LINK-USDT.PERP": "LINK-USDT.PERP",
+        },
+        "BINANCE_SYMBOL_MAPPING": {
+            "BTCUSDT": "BTC-USDT.PERP", "ETHUSDT": "ETH-USDT.PERP", "SOLUSDT": "SOL-USDT.PERP", "XRPUSDT": "XRP-USDT.PERP", "DOGEUSDT": "DOGE-USDT.PERP", "AVAXUSDT": "AVAX-USDT.PERP", 
+            "ADAUSDT": "ADA-USDT.PERP", "DOTUSDT": "DOT-USDT.PERP", "AAVEUSDT": "AAVE-USDT.PERP", "BNBUSDT": "BNB-USDT.PERP", "LINKUSDT": "LINK-USDT.PERP"
+        }
+    }
+
+}

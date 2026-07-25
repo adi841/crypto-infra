@@ -1,0 +1,407 @@
+{
+    "logging_config":{
+        "logfile_path": "logging_files/",
+        "log_level": "DEBUG",
+        "file_level": "DEBUG",
+        "print_level": "DEBUG", 
+        "backup_count": 7,
+        "when_roll": "midnight"
+    },
+
+    "db_config": {
+        "magha": {
+            "host": "127.0.0.1"
+        },
+        "phalguna": {
+            "host": "127.0.0.1"
+        },
+        "chaitra": {
+            "host": "127.0.0.1"
+        }
+        "user": "tsdbadmin",
+        "port": "6432",
+        "database": "tsdb",
+        "min_conn": 1,
+        "max_conn": 4,
+        "max_inactive_connection_lifetime": 30, # in seconds
+        "max_queries": 1000,# The maximum number of queries after which a connection is recycled (closed and a new connection opened). 
+    },
+
+    "socket_config": {
+        0: {
+            "trades_receiver": "ipc://@trades_receiver_0",
+            // "trades_distributor": "ipc://@trades_distributor_0",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_0",
+            "trades_forwarder": "ipc://@trades_forwarder_0", # Forwards the trades from main_socket to worker_socket
+            "data_pubsub": "ipc://@data_pubsub_0",
+            "request_reply": "ipc://@request_reply_0",
+            "push_pull": "ipc://@push_pull_0",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_0",
+            "redis_queue": "redis_dump_queue_0"
+        },
+
+        1: {
+            "trades_receiver": "ipc://@trades_receiver_1",
+            // "trades_distributor": "ipc://@trades_distributor_1",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_1",
+            "trades_forwarder": "ipc://@trades_forwarder_1",
+            "data_pubsub": "ipc://@data_pubsub_1",
+            "request_reply": "ipc://@request_reply_1",
+            "push_pull": "ipc://@push_pull_1",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_1",
+            "redis_queue": "redis_dump_queue_1"
+        },
+
+        2: {
+            "trades_receiver": "ipc://@trades_receiver_2",
+            // "trades_distributor": "ipc://@trades_distributor_2",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_2",
+            "trades_forwarder": "ipc://@trades_forwarder_2",
+            "data_pubsub": "ipc://@data_pubsub_2",
+            "request_reply": "ipc://@request_reply_2",
+            "push_pull": "ipc://@push_pull_2",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_2",
+            "redis_queue": "redis_dump_queue_2"
+        },
+
+        3: {
+            "trades_receiver": "ipc://@trades_receiver_3",
+            // "trades_distributor": "ipc://@trades_distributor_3",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_3",
+            "trades_forwarder": "ipc://@trades_forwarder_3",
+            "data_pubsub": "ipc://@data_pubsub_3",
+            "request_reply": "ipc://@request_reply_3",
+            "push_pull": "ipc://@push_pull_3",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_3",
+            "redis_queue": "redis_dump_queue_3"
+        },
+
+        4: {
+            "trades_receiver": "ipc://@trades_receiver_4",
+            // "trades_distributor": "ipc://@trades_distributor_4",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_4",
+            "trades_forwarder": "ipc://@trades_forwarder_4",
+            "data_pubsub": "ipc://@data_pubsub_4",
+            "request_reply": "ipc://@request_reply_4",
+            "push_pull": "ipc://@push_pull_4",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_4",
+            "redis_queue": "redis_dump_queue_4"
+        },
+
+        5: {
+            "trades_receiver": "ipc://@trades_receiver_5",
+            // "trades_distributor": "ipc://@trades_distributor_5",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_5",
+            "trades_forwarder": "ipc://@trades_forwarder_5",
+            "data_pubsub": "ipc://@data_pubsub_5",
+            "request_reply": "ipc://@request_reply_5",
+            "push_pull": "ipc://@push_pull_5",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_5",
+            "redis_queue": "redis_dump_queue_5"
+        },
+
+        6: {
+            "trades_receiver": "ipc://@trades_receiver_6",
+            // "trades_distributor": "ipc://@trades_distributor_6",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_6",
+            "trades_forwarder": "ipc://@trades_forwarder_6",
+            "data_pubsub": "ipc://@data_pubsub_6",
+            "request_reply": "ipc://@request_reply_6",
+            "push_pull": "ipc://@push_pull_6",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_6",
+            "redis_queue": "redis_dump_queue_6"
+        },
+
+        7: {
+            "trades_receiver": "ipc://@trades_receiver_7",
+            // "trades_distributor": "ipc://@trades_distributor_7",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_7",
+            "trades_forwarder": "ipc://@trades_forwarder_7",
+            "data_pubsub": "ipc://@data_pubsub_7",
+            "request_reply": "ipc://@request_reply_7",
+            "push_pull": "ipc://@push_pull_7",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_7",
+            "redis_queue": "redis_dump_queue_7"
+        },
+
+        8: {
+            "trades_receiver": "ipc://@trades_receiver_8",
+            // "trades_distributor": "ipc://@trades_distributor_8",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_8",
+            "trades_forwarder": "ipc://@trades_forwarder_8",
+            "data_pubsub": "ipc://@data_pubsub_8",
+            "request_reply": "ipc://@request_reply_8",
+            "push_pull": "ipc://@push_pull_8",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_8",
+            "redis_queue": "redis_dump_queue_8"
+        },
+
+        9: {
+            "trades_receiver": "ipc://@trades_receiver_9",
+            // "trades_distributor": "ipc://@trades_distributor_9",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_9",
+            "trades_forwarder": "ipc://@trades_forwarder_9",
+            "data_pubsub": "ipc://@data_pubsub_9",
+            "request_reply": "ipc://@request_reply_9",
+            "push_pull": "ipc://@push_pull_9",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_9",
+            "redis_queue": "redis_dump_queue_9"
+        },
+
+        10: {
+            "trades_receiver": "ipc://@trades_receiver_10",
+            // "trades_distributor": "ipc://@trades_distributor_10",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_10",
+            "trades_forwarder": "ipc://@trades_forwarder_10",
+            "data_pubsub": "ipc://@data_pubsub_10",
+            "request_reply": "ipc://@request_reply_10",
+            "push_pull": "ipc://@push_pull_10",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_10",
+            "redis_queue": "redis_dump_queue_10"
+        },
+
+        11: {
+            "trades_receiver": "ipc://@trades_receiver_11",
+            // "trades_distributor": "ipc://@trades_distributor_11",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_11",
+            "trades_forwarder": "ipc://@trades_forwarder_11",
+            "data_pubsub": "ipc://@data_pubsub_11",
+            "request_reply": "ipc://@request_reply_11",
+            "push_pull": "ipc://@push_pull_11",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_11",
+            "redis_queue": "redis_dump_queue_11"
+        },
+
+        12: {
+            "trades_receiver": "ipc://@trades_receiver_12",
+            // "trades_distributor": "ipc://@trades_distributor_12",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_12",
+            "trades_forwarder": "ipc://@trades_forwarder_12",
+            "data_pubsub": "ipc://@data_pubsub_12",
+            "request_reply": "ipc://@request_reply_12",
+            "push_pull": "ipc://@push_pull_12",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_12",
+            "redis_queue": "redis_dump_queue_12"
+        },
+
+        13: {
+            "trades_receiver": "ipc://@trades_receiver_13",
+            // "trades_distributor": "ipc://@trades_distributor_13",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_13",
+            "trades_forwarder": "ipc://@trades_forwarder_13",
+            "data_pubsub": "ipc://@data_pubsub_13",
+            "request_reply": "ipc://@request_reply_13",
+            "push_pull": "ipc://@push_pull_13",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_13",
+            "redis_queue": "redis_dump_queue_13"
+        },
+
+        14: {
+            "trades_receiver": "ipc://@trades_receiver_14",
+            // "trades_distributor": "ipc://@trades_distributor_14",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_14",
+            "trades_forwarder": "ipc://@trades_forwarder_14",
+            "data_pubsub": "ipc://@data_pubsub_14",
+            "request_reply": "ipc://@request_reply_14",
+            "push_pull": "ipc://@push_pull_14",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_14",
+            "redis_queue": "redis_dump_queue_14"
+        },
+
+        15: {
+            "trades_receiver": "ipc://@trades_receiver_15",
+            // "trades_distributor": "ipc://@trades_distributor_15",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_15",
+            "trades_forwarder": "ipc://@trades_forwarder_15",
+            "data_pubsub": "ipc://@data_pubsub_15",
+            "request_reply": "ipc://@request_reply_15",
+            "push_pull": "ipc://@push_pull_15",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_15",
+            "redis_queue": "redis_dump_queue_15"
+        },
+
+        16: {
+            "trades_receiver": "ipc://@trades_receiver_16",
+            // "trades_distributor": "ipc://@trades_distributor_16",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_16",
+            "trades_forwarder": "ipc://@trades_forwarder_16",
+            "data_pubsub": "ipc://@data_pubsub_16",
+            "request_reply": "ipc://@request_reply_16",
+            "push_pull": "ipc://@push_pull_16",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_16",
+            "redis_queue": "redis_dump_queue_16"
+        },
+
+        17: {
+            "trades_receiver": "ipc://@trades_receiver_17",
+            // "trades_distributor": "ipc://@trades_distributor_17",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_17",
+            "trades_forwarder": "ipc://@trades_forwarder_17",
+            "data_pubsub": "ipc://@data_pubsub_17",
+            "request_reply": "ipc://@request_reply_17",
+            "push_pull": "ipc://@push_pull_17",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_17",
+            "redis_queue": "redis_dump_queue_17"
+        },
+
+        18: {
+            "trades_receiver": "ipc://@trades_receiver_18",
+            // "trades_distributor": "ipc://@trades_distributor_18",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_18",
+            "trades_forwarder": "ipc://@trades_forwarder_18",
+            "data_pubsub": "ipc://@data_pubsub_18",
+            "request_reply": "ipc://@request_reply_18",
+            "push_pull": "ipc://@push_pull_18",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_18",
+            "redis_queue": "redis_dump_queue_18"
+        },
+
+        19: {
+            "trades_receiver": "ipc://@trades_receiver_19",
+            // "trades_distributor": "ipc://@trades_distributor_19",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_19",
+            "trades_forwarder": "ipc://@trades_forwarder_19",
+            "data_pubsub": "ipc://@data_pubsub_19",
+            "request_reply": "ipc://@request_reply_19",
+            "push_pull": "ipc://@push_pull_19",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_19",
+            "redis_queue": "redis_dump_queue_19"
+        },
+
+        20: {
+            "trades_receiver": "ipc://@trades_receiver_20",
+            // "trades_distributor": "ipc://@trades_distributor_20",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_20",
+            "trades_forwarder": "ipc://@trades_forwarder_20",
+            "data_pubsub": "ipc://@data_pubsub_20",
+            "request_reply": "ipc://@request_reply_20",
+            "push_pull": "ipc://@push_pull_20",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_20",
+            "redis_queue": "redis_dump_queue_20"
+        },
+
+        21: {
+            "trades_receiver": "ipc://@trades_receiver_21",
+            // "trades_distributor": "ipc://@trades_distributor_21",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_21",
+            "trades_forwarder": "ipc://@trades_forwarder_21",
+            "data_pubsub": "ipc://@data_pubsub_21",
+            "request_reply": "ipc://@request_reply_21",
+            "push_pull": "ipc://@push_pull_21",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_21",
+            "redis_queue": "redis_dump_queue_21"
+        },
+
+        22: {
+            "trades_receiver": "ipc://@trades_receiver_22",
+            // "trades_distributor": "ipc://@trades_distributor_22",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_22",
+            "trades_forwarder": "ipc://@trades_forwarder_22",
+            "data_pubsub": "ipc://@data_pubsub_22",
+            "request_reply": "ipc://@request_reply_22",
+            "push_pull": "ipc://@push_pull_22",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_22",
+            "redis_queue": "redis_dump_queue_22"
+        },
+
+        23: {
+            "trades_receiver": "ipc://@trades_receiver_23",
+            // "trades_distributor": "ipc://@trades_distributor_23",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_23",
+            "trades_forwarder": "ipc://@trades_forwarder_23",
+            "data_pubsub": "ipc://@data_pubsub_23",
+            "request_reply": "ipc://@request_reply_23",
+            "push_pull": "ipc://@push_pull_23",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_23",
+            "redis_queue": "redis_dump_queue_23"
+        },
+
+        24: {
+            "trades_receiver": "ipc://@trades_receiver_24",
+            // "trades_distributor": "ipc://@trades_distributor_24",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_24",
+            "trades_forwarder": "ipc://@trades_forwarder_24",
+            "data_pubsub": "ipc://@data_pubsub_24",
+            "request_reply": "ipc://@request_reply_24",
+            "push_pull": "ipc://@push_pull_24",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_24",
+            "redis_queue": "redis_dump_queue_24"
+        },
+
+        25: {
+            "trades_receiver": "ipc://@trades_receiver_25",
+            // "trades_distributor": "ipc://@trades_distributor_25",
+            // "broker_instruction_receiver" "ipc://@broker_instruction_receiver_25",
+            "trades_forwarder": "ipc://@trades_forwarder_25",
+            "data_pubsub": "ipc://@data_pubsub_25",
+            "request_reply": "ipc://@request_reply_25",
+            "push_pull": "ipc://@push_pull_25",
+            "execution_instruction_receiver": "ipc://@execution_instruction_receiver_25",
+            "redis_queue": "redis_dump_queue_25"
+        },
+    },
+
+    "signal_broker_config":{ # Not being used in crypto
+        // "trades_receiver": "ipc://@trades_receiver",
+        // "trades_distributor": "ipc://@trades_distributor",
+        // "instruction_receiver": "ipc://@broker_instruction_receiver"
+        "heartbeat_interval": 120, # in seconds. Beyond this time, dealer will be considered `INACTIVE`
+        "dealer_timeout": 180, # beyond this time + `heartbeat_interval`, dealer will be considered `DEAD`
+    },
+
+    // "execution_ipc_config": {
+    //     "trades_forwarder": "ipc://@trades_forwarder",
+    //     "data_pubsub": "ipc://@data_pubsub",
+    //     "request_reply": "ipc://@request_reply", # for special requests
+    //     "push_pull": "ipc://@push_pull", # to track number of active open positions
+    //     "broker_instruction_receiver" "ipc://@execution_instruction_receiver"
+    // },
+
+    "data_server_config":{
+        "data_router": "ipc://@data_router",
+        "lookback_bars": 5, # Numbers of bars for faster query of realtime data. 
+    },
+
+    "db_cluster": {
+        "magha":{ 
+            "db_cluster_host": "tcp://127.0.0.1:7777"
+        },
+        "phalguna":{ 
+            "db_cluster_host": "tcp://127.0.0.1:7777"
+        },
+        "chaitra":{ 
+            "db_cluster_host": "tcp://127.0.0.1:7777"
+        },
+        "vaisakha":{ 
+            "db_cluster_host": "tcp://127.0.0.1:7777"
+        },
+        "db_cluster_router": "tcp://*:7777", 
+        "init_threads": 5,
+        "respawn_interval": 86400, # in seconds
+        "respawn_gap": 900, # in seconds
+        "polling_interval": 1, # in seconds
+        "deque_size": 20,
+        "write_data_frequency": 5, # in seconds. After this time, data will be written to db
+        "queue_error_ttl_config": {
+            "warning": 1800,
+            "error": 600,
+            "critical": 0,
+            "unknown": 600
+        }
+        // "queue_error_ttl": 600, # same error messages arriving within this time will be ignored.
+    }, 
+
+    "execution_server": { # execution zmq server
+        "0": "ipc://@execution_server_0",
+        "instrument_status_publisher": "ipc://@instrument_status_publisher",
+    },
+    "coroutine_timeout_config":{
+        "socket_recv_timeout": 10, # in seconds. Task created for 'socket.recv/send' will be cancelled after this time
+        "periodic_task_timeout": 10, # in seconds. Used for periodic tasks
+    },
+    "misc_global_static_config":{
+        "backtest_duration_minutes": 20,
+        "backtest_sleep_minutes": 15
+    }
+
+}

@@ -1,0 +1,14 @@
+{
+    "symbol_mapping": { 
+        "btc-usdt": "BTC-USDT.PERP", 
+        "eth-usdt": "ETH-USDT.PERP",
+        "sol-usdt": "SOL-USDT.PERP",
+        "xrp-usdt": "XRP-USDT.PERP",
+        "doge-usdt": "DOGE-USDT.PERP",
+        "avax-usdt": "AVAX-USDT.PERP"
+        },
+    
+    "okx": ["btc-usdt", "eth-usdt", "sol-usdt", "xrp-usdt", "doge-usdt", "avax-usdt"],
+    "binance": ["btc-usdt", "eth-usdt", "sol-usdt", "xrp-usdt", "doge-usdt", "avax-usdt"]
+
+}
