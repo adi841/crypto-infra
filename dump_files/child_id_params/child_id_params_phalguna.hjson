@@ -1,0 +1,114 @@
+{   
+    // This will create client_id*coin number of keys in "som" object
+    "mangal":{
+        "symbol_mapping": {
+            "6A": "6A",
+            '6B': '6B',
+            '6C': '6C',
+            '6E': '6E',
+            '6J': '6J',
+
+            'NG': 'NG',
+            'CL': 'CL',
+
+            'ES': 'ES',
+            'MES': 'MES',
+            'NQ': 'NQ',
+            'MNQ': 'MNQ',
+            'YM': 'YM',
+            'MYM': 'MYM',
+            'RTY': 'RTY',
+            'M2K': 'M2K',
+
+            'GC': 'GC',
+            'MGC': 'MGC',
+            'HG': 'HG',
+            'PA': 'PA',
+            'PL': 'PL',
+            'SI': 'SI',
+            'SIL': 'SIL',
+            'ZC': 'ZC',
+            'ZW': 'ZW',
+            },
+
+        "1": {
+            "filters": {
+                "client_id": 2, // REQURIED. THIS COVERS asset_class and client_id
+                "asset_type": pairs
+                "strategy_name": "reversal1|reversal2", // use "|" for `or` condition
+                // "coin": "BTCUSDT",
+            },
+            "parameters":{
+                "client_id": 2,
+                "init_algo_regular_hours": 10,
+                "init_algo_off_hours": 10
+                "init_2nd_entry_execution_algo": 10,
+                "pft_take_execution_algo": 11,
+                "stop_loss_execution_algo": 12,
+                "exit_execution_algo": 10,
+                "use_table_symbol": false,
+                "destination": null,
+                "exchange": "CME",
+                "account": "TUSS4"
+            }
+        },
+        "2": {
+            "filters": {
+                "client_id": 2, // REQURIED. THIS COVERS asset_class and client_id
+                "asset_type": pairs
+                "strategy_name": "breakout", 
+            },
+            "parameters":{
+                "client_id": 2,
+                "init_algo_regular_hours": 10,
+                "init_algo_off_hours": 10,
+                "init_2nd_entry_execution_algo": 10,
+                "pft_take_execution_algo": 11,
+                "stop_loss_execution_algo": 12,
+                "exit_execution_algo": 10,
+                "use_table_symbol": false,
+                "destination": null,
+                "exchange": "CME",
+                "account": "TUSS4"
+            }
+        },
+        // "3": {
+        //     filters: {
+        //         "client_id": 2,
+        //         "asset_type": single
+        //         "strategy_name": "breakout", 
+        //     },
+        //     parameters: {
+        //         "client_id": 2,
+        //         "init_execution_algo": 9,
+        //         "pft_take_execution_algo": 2,
+        //         "stop_loss_execution_algo": 3,
+        //         "init_2nd_entry_execution_algo": null,
+        //         "exit_execution_algo": 9,
+        //         "use_table_symbol": false,
+        //         "destination": null,
+        //         "exchange": "CME",
+        //         "account": "TUSS1"
+        //     }
+        // },
+        // "4": {
+        //     filters: {
+        //         "client_id": 2,
+        //         "asset_type": single
+        //         "strategy_name": "reversal1|reversal2", 
+        //     },
+        //     parameters: {
+        //         "client_id": 2,
+        //         "init_execution_algo": 9,
+        //         "pft_take_execution_algo": 2,
+        //         "stop_loss_execution_algo": 3,
+        //         "init_2nd_entry_execution_algo": 13,
+        //         "exit_execution_algo": 9,
+        //         "use_table_symbol": false,
+        //         "destination": null,
+        //         "exchange": "CME",
+        //         "account": "TUSS2"
+        //     }
+        // }
+    }
+}

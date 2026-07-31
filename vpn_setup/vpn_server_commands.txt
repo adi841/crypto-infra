@@ -1,0 +1,35 @@
+1. Steps to uninstall open-vpn
+	a. sudo apt-get remove --purge openvpn
+	b. sudo rm -rf /etc/openvpn
+
+2. Steps to install open-vpn
+	a. sudo ./openvpn-install.sh
+	b. enter the public ip
+	c. Do you want to enable IPv6 support: n
+	d. Port choice [1-3]: 1
+	e. Protocol [1-2]: 1
+	f. DNS [1-12]: 9 (Google (Anycast: worldwide))
+	g. Enable compression? [y/n]: n 
+	h. Customize encryption settings? [y/n]: n
+	
+	sudo rm -f /root/*.ovpn
+
+3. Removing user from jumper open vpn
+	cd /etc/openvpn/easy-rsa/
+	sudo ./easyrsa revoke <username>
+	sudo ./easyrsa gen-crl
+	sudo rm -f /etc/openvpn/easy-rsa/pki/reqs/<username>.req   
+	sudo rm -f /etc/openvpn/easy-rsa/pki/private/<username>.key
+	sudo rm -f /etc/openvpn/easy-rsa/pki/issued/<username>.crt
+	sudo rm -f /etc/openvpn/easy-rsa/pki/inline/<username>.inline 
+	
+	## delete line from pki/index.txt
+	sudo vim pki/index.txt
+
+4. Delete ubuntu user
+	sudo userdel -r <username>
+
+5. Whitelisting IP centos
+	sudo firewall-cmd --zone=drop --permanent --add-rich-rule='rule family="ipv4" source address="x.x.x.x" accept'
+    sudo firewall-cmd --zone=Aargo --permanent --add-rich-rule='rule family="ipv4" source address="x.x.x.x" accept'
+
